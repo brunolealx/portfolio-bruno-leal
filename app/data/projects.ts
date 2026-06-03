@@ -57,12 +57,11 @@ export const projetos = [
         data: "2026-03-17",
     },
     {
-        nome: "Gerenciamento de Crachás e QR code",
-        descricao: "Projeto de automação em Python, gerenciador para PDF no Google Drive com link fixo apontado em QR Code de crachás",
-        tech: "Python",
-        github: "https://github.com/brunolealx/gerenciador-crachas",
-        demo: "https://github.com/brunolealx/gerenciador-crachas/releases/download/versao-1.0/gerenciador.de.crachas.zip",
-        data: "2026-03-17"
+        nome: "Badge Manager",
+        descricao: "Sistema desktop em C# para gerenciar crachás com autenticação Google, integração com Google Drive e organização de PDFs acessados por QR Code.",
+        tech: "C# • Google Drive API • Google Auth",
+        github: "https://github.com/brunolealx/badge-manager",
+        data: "2026-06-03"
     },
     {
         nome: "Repositório Outframe",
