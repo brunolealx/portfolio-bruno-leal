@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Orbitron, Inter } from "next/font/google";
 import { projetos, aprendizadosIA } from "./data/projects";
 import ClimaFundo from "./components/ClimaFundo";
-import Bichinho from "./components/Bichinho";
+import NomeAnimado from "./components/NomeAnimado";
 
 const orbitron = Orbitron({ subsets: ["latin"], weight: ["700"] });
 const inter = Inter({ subsets: ["latin"], weight: ["400", "600"] });
@@ -201,17 +201,12 @@ export default function Home() {
     <main className="flex flex-col items-center justify-center bg-black text-white cursor-none relative overflow-hidden px-5 min-h-[100dvh] py-24 md:py-0">
 
       <ClimaFundo />
-      <Bichinho pausado={view !== "home"} />
 
       {/* ===== Início ===== */}
-      <motion.h1
-        initial={{ opacity: 0, y: -50 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1 }}
+      <NomeAnimado
+        ativo={view === "home"}
         className={`${orbitron.className} relative z-10 text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-[0.2em] sm:tracking-[0.35em] mb-5 md:mb-6 text-center text-white drop-shadow-md`}
-      >
-        BRUNO LEAL
-      </motion.h1>
+      />
 
       <motion.p
         initial={{ opacity: 0, y: -20 }}
