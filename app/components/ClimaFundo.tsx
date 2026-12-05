@@ -52,6 +52,21 @@ export default function ClimaFundo() {
 
     fetch("/api/clima")
       .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then(async (local: { lat: number; lon: number; cidade: string }) => {
+        const url =
+          `https://api.open-meteo.com/v1/forecast?latitude=${local.lat}&longitude=${local.lon}` +
+          `&current=temperature_2m,weather_code,is_day,wind_speed_10m&timezone=auto`;
+        const r = await fetch(url);
+        if (!r.ok) throw new Error("clima indisponível");
+        const atual = (await r.json()).current ?? {};
+        return {
+          cidade: local.cidade,
+          temperatura: Math.round(atual.temperature_2m),
+          codigo: atual.weather_code as number,
+          dia: atual.is_day === 1,
+          vento: (atual.wind_speed_10m as number) ?? 0,
+        };
+      })
       .then((d) => {
         if (!ativo) return;
         const clima = forcado && forcado in ROTULOS ? forcado : climaDoCodigo(d.codigo, d.dia);
