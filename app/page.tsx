@@ -383,7 +383,11 @@ export default function Home() {
                         </a>
                       )}
                       {projeto.demo && (
-                        <a href={projeto.demo} className={btnPequeno} target="_blank" rel="noopener noreferrer">
+                        <a
+                          href={projeto.demo}
+                          className={btnPequeno}
+                          {...(projeto.demo.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                        >
                           {projeto.demoLabel ?? "Ver Projeto"}
                         </a>
                       )}

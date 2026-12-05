@@ -74,11 +74,12 @@ export const projetos: Projeto[] = [
         demo: "https://calculatoracdb.lealcreativex.com"
     },
     {
-        nome: "Jogo de Memória Online",
-        descricao: "Jogo de memória multiplayer, com ranking e estatísticas de desempenho.",
-        tech: "React • Node.js • Socket.io",
-        github: "https://github.com/brunolealx/jogo-memoria",
-        data: "2026-03-14",
+        nome: "Memória Extreme",
+        descricao: "Jogo da memória viciante que roda direto no site: níveis cada vez mais difíceis, combos que multiplicam pontos, poderes de revelar e congelar o tempo, cartas que embaralham quando você erra e recorde salvo no aparelho.",
+        tech: "React • Next.js • Framer Motion • Web Audio",
+        demo: "/jogo-da-memoria",
+        demoLabel: "Jogar",
+        data: "2026-12-05",
     },
     {
         nome: "Calculadora de Linhas (Android)",
