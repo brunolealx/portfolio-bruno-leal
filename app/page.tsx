@@ -76,7 +76,7 @@ export default function Home() {
       setShowAbout(false);
       setShowAI(false);
 
-      if (window.location.hash === "#ia") {
+      if (window.location.hash === "#habilidades") {
         setShowAI(true);
         setShowContact(false);
         setShowProjects(false);
@@ -150,7 +150,7 @@ export default function Home() {
 
   const handleAIClick = () => {
 
-    window.history.pushState({ page: "ia" }, "", "#ia");
+    window.history.pushState({ page: "habilidades" }, "", "#habilidades");
 
     setShowAI(true);
     setShowAbout(false);
@@ -209,7 +209,7 @@ export default function Home() {
               onClick={handleAIClick}
               className="px-10 py-4 border border-blue-400 text-blue-400 rounded-md hover:bg-blue-400 hover:text-black transition-all duration-300 shadow-lg hover:shadow-[0_0_40px_#3b82f6] font-semibold"
             >
-              IA em 2026
+              Habilidades
             </button>
 
             <button
@@ -474,10 +474,10 @@ export default function Home() {
         >
           <div className="w-full max-w-6xl max-h-[88vh] overflow-y-auto border border-blue-400 rounded-xl p-6 md:p-10 shadow-lg shadow-blue-500/20 bg-black">
             <h2 className={`${orbitron.className} text-3xl md:text-5xl text-blue-400 mb-3 text-center drop-shadow-md`}>
-              IA em 2026
+              Habilidades
             </h2>
             <p className={`${inter.className} text-center text-white/60 mb-10 max-w-2xl mx-auto`}>
-              O que eu aprendi e coloquei em prática sobre inteligência artificial este ano.
+              Conhecimentos que aprendi e coloco em prática, com destaque para inteligência artificial.
             </p>
 
             <div className={`${inter.className} grid md:grid-cols-2 lg:grid-cols-3 gap-6`}>
