@@ -5,6 +5,8 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Orbitron, Inter } from "next/font/google";
 import { projetos, aprendizadosIA } from "./data/projects";
+import ClimaFundo from "./components/ClimaFundo";
+import Bichinho from "./components/Bichinho";
 
 const orbitron = Orbitron({ subsets: ["latin"], weight: ["700"] });
 const inter = Inter({ subsets: ["latin"], weight: ["400", "600"] });
@@ -73,7 +75,7 @@ const contatos = [
 ];
 
 const btnPrincipal =
-  "px-6 py-3 md:px-10 md:py-4 border border-blue-400 text-blue-400 rounded-md hover:bg-blue-400 hover:text-black active:bg-blue-400 active:text-black transition-all duration-300 shadow-lg hover:shadow-[0_0_40px_#3b82f6] font-semibold";
+  "bg-black/60 backdrop-blur-sm px-6 py-3 md:px-10 md:py-4 border border-blue-400 text-blue-400 rounded-md hover:bg-blue-400 hover:text-black active:bg-blue-400 active:text-black transition-all duration-300 shadow-lg hover:shadow-[0_0_40px_#3b82f6] font-semibold";
 
 const btnPequeno =
   "text-sm text-blue-400 border border-blue-400 px-4 py-2 rounded-md hover:bg-blue-400 hover:text-black active:bg-blue-400 active:text-black transition-all duration-300 hover:shadow-[0_0_40px_#3b82f6]";
@@ -198,12 +200,15 @@ export default function Home() {
   return (
     <main className="flex flex-col items-center justify-center bg-black text-white cursor-none relative overflow-hidden px-5 min-h-[100dvh] py-24 md:py-0">
 
+      <ClimaFundo />
+      <Bichinho pausado={view !== "home"} />
+
       {/* ===== Início ===== */}
       <motion.h1
         initial={{ opacity: 0, y: -50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1 }}
-        className={`${orbitron.className} text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-[0.2em] sm:tracking-[0.35em] mb-5 md:mb-6 text-center text-white drop-shadow-md`}
+        className={`${orbitron.className} relative z-10 text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-[0.2em] sm:tracking-[0.35em] mb-5 md:mb-6 text-center text-white drop-shadow-md`}
       >
         BRUNO LEAL
       </motion.h1>
@@ -212,7 +217,7 @@ export default function Home() {
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 0.85, y: 0 }}
         transition={{ duration: 0.8, delay: 0.3 }}
-        className={`${inter.className} text-base md:text-lg text-white/80 mb-10 md:mb-12 text-center max-w-md md:max-w-2xl leading-relaxed`}
+        className={`${inter.className} relative z-10 text-base md:text-lg text-white/80 mb-10 md:mb-12 text-center max-w-md md:max-w-2xl leading-relaxed`}
       >
         Engenheiro de Software focado em Inteligência Artificial
       </motion.p>
@@ -221,7 +226,7 @@ export default function Home() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.5 }}
-        className="grid w-full max-w-sm grid-cols-2 gap-3 md:flex md:w-auto md:max-w-none md:gap-12"
+        className="relative z-10 grid w-full max-w-sm grid-cols-2 gap-3 md:flex md:w-auto md:max-w-none md:gap-12"
       >
         <button onClick={() => abrir("projetos")} className={btnPrincipal}>Projetos</button>
         <button onClick={() => abrir("habilidades")} className={btnPrincipal}>Habilidades</button>
