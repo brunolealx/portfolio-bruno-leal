@@ -22,7 +22,7 @@ export async function GET(request: Request) {
       `https://api.open-meteo.com/v1/forecast?latitude=${local.lat}&longitude=${local.lon}` +
       `&current=temperature_2m,weather_code,is_day,wind_speed_10m&timezone=auto`;
     const resp = await fetch(url, { next: { revalidate: 600 } });
-    if (!resp.ok) throw new Error(`open-meteo ${resp.status}`);
+    if (!resp.ok) throw new Error(`open-meteo ${resp.status}: ${(await resp.text()).slice(0, 200)}`);
     const dados = await resp.json();
     const atual = dados.current ?? {};
 
@@ -36,7 +36,8 @@ export async function GET(request: Request) {
       },
       { headers: { "Cache-Control": "private, max-age=600" } },
     );
-  } catch {
+  } catch (e) {
+    console.error("[clima] falhou", local, e);
     return Response.json({ erro: true }, { status: 502 });
   }
 }
