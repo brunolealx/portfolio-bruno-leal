@@ -6,7 +6,7 @@ const inter = Inter({ subsets: ["latin"] })
 
 export const metadata = {
   title: "Bruno Leal | Engenheiro de Software",
-  description: "Portfólio de Bruno Leal, engenheiro de software e desenvolvedor full stack: Iris (IA de atendimento no WhatsApp), Dokstar (jogo Android) e outros projetos.",
+  description: "Portfólio de Bruno Leal, engenheiro de software focado em inteligência artificial: Iris (IA de atendimento no WhatsApp), Dokstar (jogo Android) e outros projetos.",
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
