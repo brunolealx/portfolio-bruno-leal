@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Orbitron, Inter } from "next/font/google";
-import { projetos } from "./data/projects";
+import { projetos, aprendizadosIA } from "./data/projects";
 
 const orbitron = Orbitron({ subsets: ["latin"], weight: ["700"] });
 const inter = Inter({ subsets: ["latin"], weight: ["400", "600"] });
@@ -65,6 +65,7 @@ export default function Home() {
   const [showProjects, setShowProjects] = useState(false);
   const [showCertificates, setShowCertificates] = useState(false);
   const [showAbout, setShowAbout] = useState(false);
+  const [showAI, setShowAI] = useState(false);
   const [activeCertificate, setActiveCertificate] = useState(certificados[0]);
 
   // controla botão voltar do navegador sem recarregar a página
@@ -73,6 +74,14 @@ export default function Home() {
     const handlePopState = () => {
       setShowCertificates(false);
       setShowAbout(false);
+      setShowAI(false);
+
+      if (window.location.hash === "#ia") {
+        setShowAI(true);
+        setShowContact(false);
+        setShowProjects(false);
+        return;
+      }
 
       if (window.location.hash === "#contato") {
         setShowContact(true);
@@ -114,6 +123,7 @@ export default function Home() {
     setShowProjects(false);
     setShowCertificates(false);
     setShowAbout(false);
+    setShowAI(false);
   };
 
   const handleProjectsClick = () => {
@@ -124,6 +134,7 @@ export default function Home() {
     setShowContact(false);
     setShowCertificates(false);
     setShowAbout(false);
+    setShowAI(false);
   };
 
   const handleAboutClick = () => {
@@ -131,6 +142,18 @@ export default function Home() {
     window.history.pushState({ page: "sobre" }, "", "#sobre");
 
     setShowAbout(true);
+    setShowContact(false);
+    setShowProjects(false);
+    setShowCertificates(false);
+    setShowAI(false);
+  };
+
+  const handleAIClick = () => {
+
+    window.history.pushState({ page: "ia" }, "", "#ia");
+
+    setShowAI(true);
+    setShowAbout(false);
     setShowContact(false);
     setShowProjects(false);
     setShowCertificates(false);
@@ -143,12 +166,13 @@ export default function Home() {
     setShowProjects(false);
     setShowCertificates(false);
     setShowAbout(false);
+    setShowAI(false);
   };
 
   return (
     <main className="flex flex-col items-center justify-center bg-black text-white cursor-none relative overflow-hidden px-6 min-h-screen">
 
-      {!showContact && !showProjects && !showCertificates && !showAbout && (
+      {!showContact && !showProjects && !showCertificates && !showAbout && !showAI && (
         <>
           <motion.h1
             initial={{ opacity: 0, y: -50 }}
@@ -165,7 +189,7 @@ export default function Home() {
             transition={{ duration: 0.8, delay: 0.3 }}
             className={`${inter.className} text-base md:text-lg text-white/80 mb-12 text-center max-w-2xl leading-relaxed`}
           >
-            Desenvolvedor Full Stack & Estudante de Engenharia de Software
+            Engenheiro de Software & Desenvolvedor Full Stack
           </motion.p>
 
           <motion.div
@@ -179,6 +203,13 @@ export default function Home() {
               className="px-10 py-4 border border-blue-400 text-blue-400 rounded-md hover:bg-blue-400 hover:text-black transition-all duration-300 shadow-lg hover:shadow-[0_0_40px_#3b82f6] font-semibold"
             >
               Projetos
+            </button>
+
+            <button
+              onClick={handleAIClick}
+              className="px-10 py-4 border border-blue-400 text-blue-400 rounded-md hover:bg-blue-400 hover:text-black transition-all duration-300 shadow-lg hover:shadow-[0_0_40px_#3b82f6] font-semibold"
+            >
+              IA em 2026
             </button>
 
             <button
@@ -324,10 +355,13 @@ export default function Home() {
 
               <div className={`${inter.className} space-y-5 text-white/75 text-base md:text-lg leading-relaxed`}>
                 <p>
-                  Sou Bruno Leal, desenvolvedor Full Stack e estudante de Engenharia de Software. Gosto de transformar ideias em soluções digitais bem construídas, com visual marcante e uso simples.
+                  Sou Bruno Leal, formado em Engenharia de Software e desenvolvedor Full Stack. Gosto de transformar ideias em soluções digitais bem construídas, com visual marcante e uso simples.
                 </p>
                 <p>
                   Trabalho com sites, lojas virtuais, automações e sistemas sob medida. No meu dia a dia estudo e aplico tecnologias como Next.js, React, Java, Python e bancos de dados, sempre buscando evoluir na parte técnica e na experiência de quem usa.
+                </p>
+                <p>
+                  Em 2026 mergulhei em inteligência artificial: criei a Iris, uma IA que atende e vende pelo WhatsApp e pelo Mercado Livre, e desenvolvo o Dokstar, meu jogo para Android, usando IA como parceira de desenvolvimento.
                 </p>
                 <p>
                   Meu foco é entregar projetos que unam organização, desempenho e identidade. Acredito que um bom sistema precisa funcionar bem, ser fácil de entender e passar confiança desde o primeiro contato.
@@ -431,6 +465,56 @@ export default function Home() {
         </motion.div>
       )}
 
+      {showAI && (
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.4 }}
+          className="absolute inset-0 flex items-center justify-center z-50 bg-black/95 backdrop-blur-sm p-6"
+        >
+          <div className="w-full max-w-6xl max-h-[88vh] overflow-y-auto border border-blue-400 rounded-xl p-6 md:p-10 shadow-lg shadow-blue-500/20 bg-black">
+            <h2 className={`${orbitron.className} text-3xl md:text-5xl text-blue-400 mb-3 text-center drop-shadow-md`}>
+              IA em 2026
+            </h2>
+            <p className={`${inter.className} text-center text-white/60 mb-10 max-w-2xl mx-auto`}>
+              O que eu aprendi e coloquei em prática sobre inteligência artificial este ano.
+            </p>
+
+            <div className={`${inter.className} grid md:grid-cols-2 lg:grid-cols-3 gap-6`}>
+              {aprendizadosIA.map((topico, index) => (
+                <motion.div
+                  key={topico.titulo}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.08 * index }}
+                  className="border border-white/10 rounded-xl p-6 flex flex-col hover:border-blue-400/60 hover:shadow-[0_0_20px_rgba(29,78,216,0.3)] hover:scale-[1.03] transition-all duration-300"
+                >
+                  <span className="mb-4 w-fit rounded-full border border-blue-400/40 px-3 py-1 text-xs uppercase tracking-[0.2em] text-blue-300">
+                    #{index + 1}
+                  </span>
+                  <h3 className="text-lg font-semibold mb-3 text-white">{topico.titulo}</h3>
+                  <p className="text-white/65 text-sm leading-relaxed mb-5 flex-1">{topico.descricao}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {topico.tags.map((tag) => (
+                      <span key={tag} className="text-xs bg-blue-400/10 text-blue-200 px-2 py-1 rounded-md">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+
+            <button
+              onClick={handleVoltarClick}
+              className="w-full mt-8 px-10 py-4 border border-blue-400 text-blue-400 rounded-md hover:bg-blue-400 hover:text-black transition-all duration-300 shadow-lg hover:shadow-[0_0_40px_#3b82f6] font-semibold"
+            >
+              Fechar
+            </button>
+          </div>
+        </motion.div>
+      )}
+
       {showContact && (
         <motion.div
           initial={{ opacity: 0 }}
@@ -478,8 +562,25 @@ export default function Home() {
               {projetos.map((projeto, index) => (
                 <div
                   key={index}
-                  className="border border-white/10 rounded-xl p-6 flex flex-col hover:shadow-[0_0_20px_rgba(29,78,216,0.3)] hover:scale-105 transition-all duration-300"
+                  className={`rounded-xl p-6 flex flex-col hover:shadow-[0_0_20px_rgba(29,78,216,0.3)] hover:scale-105 transition-all duration-300 ${projeto.destaque
+                    ? "border border-blue-400/70 bg-blue-400/5 shadow-[0_0_18px_rgba(59,130,246,0.25)]"
+                    : "border border-white/10"
+                    }`}
                 >
+                  {(projeto.destaque || projeto.status) && (
+                    <div className="flex flex-wrap gap-2 mb-3">
+                      {projeto.destaque && (
+                        <span className="rounded-full bg-blue-400 px-3 py-1 text-xs font-semibold uppercase tracking-[0.15em] text-black">
+                          Destaque
+                        </span>
+                      )}
+                      {projeto.status && (
+                        <span className="rounded-full border border-blue-400/40 px-3 py-1 text-xs text-blue-300">
+                          {projeto.status}
+                        </span>
+                      )}
+                    </div>
+                  )}
                   <h3 className="text-xl font-semibold mb-4">{projeto.nome}</h3>
 
                   <div className="flex flex-wrap gap-2 mb-4">
@@ -511,7 +612,7 @@ export default function Home() {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        Ver Projeto
+                        {projeto.demoLabel ?? "Ver Projeto"}
                       </a>
                     )}
                   </div>

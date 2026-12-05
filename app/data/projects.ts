@@ -1,8 +1,41 @@
-export const projetos = [
+export type Projeto = {
+    nome: string;
+    descricao: string;
+    tech: string;
+    github?: string;
+    demo?: string;
+    demoLabel?: string;
+    data?: string;
+    destaque?: boolean;
+    status?: string;
+};
+
+export const projetos: Projeto[] = [
+    {
+        nome: "Iris - IA de Atendimento e Vendas",
+        descricao: "SaaS de inteligência artificial que responde clientes de lojistas no WhatsApp (API oficial da Meta) e as perguntas dos anúncios no Mercado Livre, 24h por dia. Painel com cobrança por assinatura e integrações com Google Drive, nota fiscal e CRM em andamento.",
+        tech: "Next.js • React • Tailwind • Supabase • Claude AI • WhatsApp Cloud API • Mercado Pago",
+        github: "https://github.com/brunolealx/iris-ia",
+        demo: "https://iris-nu-pearl.vercel.app/",
+        destaque: true,
+        status: "Em desenvolvimento",
+        data: "2026-12-05",
+    },
+    {
+        nome: "Dokstar - Jogo Android",
+        descricao: "Roguelite de ação 2D para Android. A nave Andorinha cai no planeta Veyra-9 e o jogador explora fases geradas por salas, enfrenta chefes e evolui no Laboratório. Toda a arte, sons e músicas são gerados por scripts próprios, com APK publicado a cada versão.",
+        tech: "Godot 4 • GDScript • Android • Python • GitHub Actions",
+        github: "https://github.com/brunolealx/dokstar-release",
+        demo: "https://github.com/brunolealx/dokstar-release/releases",
+        demoLabel: "Baixar APK",
+        destaque: true,
+        status: "Em desenvolvimento",
+        data: "2026-12-05",
+    },
     {
         nome: "Top Conexões - Loja Virtual",
-        descricao: "E-commerce desenvolvido para venda de produtos e acessórios, com navegação rápida e design focado em conversão.",
-        tech: "HTML • CSS • JavaScript • E-commerce",
+        descricao: "E-commerce desenvolvido para venda de produtos e acessórios, com navegação rápida e design focado em conversão. Produtos também vendidos no Mercado Livre.",
+        tech: "Next.js • JavaScript • E-commerce",
         demo: "https://www.topconexoes.com",
     },
     {
@@ -10,51 +43,6 @@ export const projetos = [
         descricao: "Site oficial do cantor Fabinho Frejat, com informações, músicas e agenda de shows",
         tech: "HTML • CSS • JavaScript • CMS",
         demo: "https://fabinhofrejat.com",
-    },
-    {
-        nome: "Portfólio Pessoal",
-        descricao: "Portfólio desenvolvido para apresentar meus projetos e contatos, com animações e interface com temática espacial.",
-        tech: "Next.js • React • Tailwind • Framer Motion",
-        github: "https://github.com/brunolealx/portfolio-bruno-leal",
-        demo: "https://lealcreativex.com",
-    },
-    {
-        nome: "PDV Mercado (Java)",
-        descricao: "Sistema de ponto de venda (PDV) para mercado desenvolvido em Java. Permite controle de produtos, registro de vendas e geração de relatórios.",
-        tech: "Java • Swing • PostgreSQL",
-        github: "https://github.com/brunolealx/MERCADO-VS1",
-        demo: "https://github.com/brunolealx/MERCADO-VS1/archive/refs/heads/main.zip"
-    },
-    {
-        nome: "Simulador de Investimentos e API do Banco",
-        descricao: "Acessa a API do banco para calcular CDBs com base na taxa Selic e nos aportes mensais.",
-        tech: "Next.js • React • Tailwind CSS",
-        github: "https://github.com/brunolealx/simulador-investimento-cdb",
-        demo: "https://calculatoracdb.lealcreativex.com"
-    },
-    {
-        nome: "Jogo de Memória Online",
-        descricao: "Jogo de memória multiplayer, com ranking e estatísticas de desempenho.",
-        tech: "React • Node.js • Socket.io",
-        github: "#",
-        demo: "#",
-        data: "2026-03-14",
-    },
-    {
-        nome: "Calculadora de Linhas (Android)",
-        descricao: "Aplicativo Android que calcula a quantidade de linhas e metragens necessárias para empresa de tacelagem.",
-        tech: "Java • Android Studio • XML",
-        github: "#",
-        demo: "#",
-        data: "2026-03-16",
-    },
-    {
-        nome: "Unity Jogo em Criação",
-        descricao: "Projeto de jogo em Unity em desenvolvimento.",
-        tech: "C# • Unity • Blender",
-        github: "#",
-        demo: "#",
-        data: "2026-03-17",
     },
     {
         nome: "Badge Manager",
@@ -69,5 +57,86 @@ export const projetos = [
         tech: "C++ • CMake • Win32 • Windows API",
         github: "https://github.com/brunolealx/Outframe",
         data: "2026-05-29"
-    }
+    },
+    {
+        nome: "PDV Mercado (Java)",
+        descricao: "Sistema de ponto de venda (PDV) para mercado desenvolvido em Java. Permite controle de produtos, registro de vendas e geração de relatórios.",
+        tech: "Java • Swing • PostgreSQL",
+        github: "https://github.com/brunolealx/MERCADO-VS1",
+        demo: "https://github.com/brunolealx/MERCADO-VS1/archive/refs/heads/main.zip",
+        demoLabel: "Baixar",
+    },
+    {
+        nome: "Simulador de Investimentos e API do Banco",
+        descricao: "Acessa a API do banco para calcular CDBs com base na taxa Selic e nos aportes mensais.",
+        tech: "Next.js • React • Tailwind CSS",
+        github: "https://github.com/brunolealx/simulador-investimento-cdb",
+        demo: "https://calculatoracdb.lealcreativex.com"
+    },
+    {
+        nome: "Jogo de Memória Online",
+        descricao: "Jogo de memória multiplayer, com ranking e estatísticas de desempenho.",
+        tech: "React • Node.js • Socket.io",
+        github: "https://github.com/brunolealx/jogo-memoria",
+        data: "2026-03-14",
+    },
+    {
+        nome: "Calculadora de Linhas (Android)",
+        descricao: "Aplicativo Android que calcula a quantidade de linhas e metragens necessárias para empresa de tecelagem.",
+        tech: "Java • Android Studio • XML",
+        data: "2026-03-16",
+    },
+    {
+        nome: "Jogo em Unity",
+        descricao: "Projeto de jogo em Unity em desenvolvimento, com modelos feitos no Blender.",
+        tech: "C# • Unity • Blender",
+        status: "Em desenvolvimento",
+        data: "2026-03-17",
+    },
+    {
+        nome: "Portfólio Pessoal",
+        descricao: "Este portfólio: apresenta meus projetos, certificados e contatos, com animações e interface com temática espacial.",
+        tech: "Next.js • React • Tailwind • Framer Motion",
+        github: "https://github.com/brunolealx/portfolio-bruno-leal",
+        demo: "https://lealcreativex.com",
+    },
+];
+
+export type TopicoIA = {
+    titulo: string;
+    descricao: string;
+    tags: string[];
+};
+
+export const aprendizadosIA: TopicoIA[] = [
+    {
+        titulo: "Modelos de linguagem (LLMs) na prática",
+        descricao: "Integrei o Claude (Anthropic) em produtos reais, escolhendo o modelo certo para cada tarefa, como o Claude Haiku para atendimento rápido e barato, e controlando custo de tokens.",
+        tags: ["Claude", "Claude Haiku", "API da Anthropic", "Custo de tokens"],
+    },
+    {
+        titulo: "Engenharia de prompt",
+        descricao: "Escrevi instruções de sistema para assistentes com personalidade, tom de voz e regras claras: quando responder, quando repassar para um humano e como nunca inventar informação.",
+        tags: ["System prompt", "Tom de voz", "Guardrails"],
+    },
+    {
+        titulo: "Assistentes de atendimento e vendas",
+        descricao: "Criei a Iris, uma IA que atende clientes no WhatsApp e no Mercado Livre, com base de conhecimento (FAQ), coleta de leads e passagem para operador humano.",
+        tags: ["Chatbots", "Base de conhecimento", "Leads", "Atendimento 24h"],
+    },
+    {
+        titulo: "Integrações com APIs de mensagens",
+        descricao: "Conectei IA à API oficial do WhatsApp (Meta Cloud API) e à API do Mercado Livre, lidando com webhooks, contas Business e verificação de empresa.",
+        tags: ["WhatsApp Cloud API", "Meta Business", "Mercado Livre API", "Webhooks"],
+    },
+    {
+        titulo: "Agentes de IA e MCP",
+        descricao: "Usei agentes de IA conectados a ferramentas pelo Model Context Protocol (MCP) para programar, publicar na Vercel, gerenciar repositórios no GitHub e configurar assistentes direto da conversa.",
+        tags: ["Agentes", "MCP", "Claude Code", "Automação"],
+    },
+    {
+        titulo: "Desenvolvimento acelerado com IA",
+        descricao: "Usei IA como par de programação para criar sites, apps e o jogo Dokstar: do código à geração procedural de arte e áudio por scripts, com publicação automática de versões.",
+        tags: ["Pair programming", "Geração procedural", "CI/CD", "Godot"],
+    },
 ];
