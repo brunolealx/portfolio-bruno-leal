@@ -1,9 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence, animate, useMotionTemplate, useMotionValue } from "framer-motion";
 
-// "Bit", o alienzinho do site: de vez em quando surge do fundo preto num círculo
+// O mascote do site (coruja robô): de vez em quando surge do fundo preto num círculo
 // que abre e fecha, como no encerramento dos desenhos antigos, e solta uma frase de um grande pensador.
 
 const FRASES = [
@@ -26,78 +27,38 @@ const FRASES = [
 
 const LADOS = ["esquerda", "direita"] as const;
 
-function Bit({ falando }: { falando: boolean }) {
-  // estilo "toon": contorno preto grosso, olhos grandes, luvinha branca e cores chapadas
-  const tinta = "#0b0b0b";
+function Mascote({ falando }: { falando: boolean }) {
+  // a coruja robô: flutua, inclina a cabeça e "fala" com pulinhos enquanto o balão está aberto
   return (
-    <svg viewBox="0 0 120 130" className="h-full w-full overflow-visible" aria-hidden="true">
-      {/* antena com molinha */}
-      <motion.g
-        animate={{ rotate: [0, 14, -12, 0] }}
-        transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
-        style={{ originX: "60px", originY: "34px" }}
-      >
-        <path d="M60 34 q-6 -5 0 -9 q6 -4 0 -9" fill="none" stroke={tinta} strokeWidth="4" strokeLinecap="round" />
-        <circle cx="60" cy="10" r="7" fill="#facc15" stroke={tinta} strokeWidth="3.5" />
-        <circle cx="58" cy="8" r="2" fill="white" />
-      </motion.g>
-
-      {/* corpinho */}
-      <path d="M34 128 q-2 -26 26 -26 q28 0 26 26 z" fill="#2563eb" stroke={tinta} strokeWidth="4" strokeLinejoin="round" />
-
-      {/* cabeça */}
-      <ellipse cx="60" cy="68" rx="45" ry="40" fill="#3b82f6" stroke={tinta} strokeWidth="4.5" />
-      <path d="M30 52 q10 -18 30 -20" fill="none" stroke="white" strokeWidth="5" strokeLinecap="round" opacity="0.55" />
-
-      {/* olhos grandões com pupila em fatia (estilo desenho antigo) */}
-      <ellipse cx="44" cy="64" rx="13" ry="17" fill="white" stroke={tinta} strokeWidth="3.5" />
-      <ellipse cx="76" cy="64" rx="13" ry="17" fill="white" stroke={tinta} strokeWidth="3.5" />
-      <motion.g animate={{ x: [0, 3, -2, 0], y: [0, 1, 0, 0] }} transition={{ duration: 3, repeat: Infinity }}>
-        <path d="M47 60 a6 9 0 1 0 0.1 0 z" fill={tinta} />
-        <path d="M79 60 a6 9 0 1 0 0.1 0 z" fill={tinta} />
-        <path d="M49 61 l3 4 l-3 0 z" fill="white" />
-        <path d="M81 61 l3 4 l-3 0 z" fill="white" />
-      </motion.g>
-      {/* piscada */}
-      <motion.g
-        animate={{ scaleY: [0, 0, 1, 0, 0] }}
-        transition={{ duration: 4, repeat: Infinity, times: [0, 0.9, 0.93, 0.96, 1] }}
-        style={{ originY: "46px" }}
-      >
-        <ellipse cx="44" cy="64" rx="13" ry="17" fill="#3b82f6" stroke={tinta} strokeWidth="3.5" />
-        <ellipse cx="76" cy="64" rx="13" ry="17" fill="#3b82f6" stroke={tinta} strokeWidth="3.5" />
-      </motion.g>
-
-      {/* bochechas */}
-      <ellipse cx="27" cy="84" rx="6" ry="4" fill="#fb7185" opacity="0.8" />
-      <ellipse cx="93" cy="84" rx="6" ry="4" fill="#fb7185" opacity="0.8" />
-
-      {/* boca sorridente que fala */}
-      <motion.path
-        fill="#7f1d1d"
-        stroke={tinta}
-        strokeWidth="3.5"
-        strokeLinejoin="round"
-        animate={
-          falando
-            ? { d: ["M46 86 q14 6 28 0 q-14 8 -28 0 z", "M46 86 q14 6 28 0 q-14 18 -28 0 z", "M46 86 q14 6 28 0 q-14 10 -28 0 z", "M46 86 q14 6 28 0 q-14 20 -28 0 z"] }
-            : { d: "M46 86 q14 6 28 0 q-14 8 -28 0 z" }
-        }
-        transition={falando ? { duration: 0.7, repeat: Infinity } : {}}
+    <motion.div
+      className="relative h-full w-full"
+      animate={falando ? { y: [0, -4, 0, -2, 0], rotate: [0, -4, 3, -2, 0] } : { rotate: [0, -10, 0] }}
+      transition={falando ? { duration: 2.2, repeat: Infinity, ease: "easeInOut" } : { duration: 0.6 }}
+      style={{ originY: 1 }}
+    >
+      <Image
+        src="/mascote-coruja.webp"
+        alt=""
+        fill
+        sizes="160px"
+        className="object-contain object-bottom drop-shadow-[0_0_10px_rgba(45,212,191,0.55)]"
+        draggable={false}
       />
-
-      {/* braço com luvinha branca acenando */}
-      <motion.g
-        animate={{ rotate: [0, -30, 8, -30, 0] }}
-        transition={{ duration: 1.1, repeat: Infinity, repeatDelay: 0.5 }}
-        style={{ originX: "86px", originY: "110px" }}
-      >
-        <path d="M84 112 q14 -6 20 -20" fill="none" stroke={tinta} strokeWidth="5" strokeLinecap="round" />
-        <circle cx="106" cy="88" r="9" fill="white" stroke={tinta} strokeWidth="3.5" />
-        <path d="M102 86 v5 M106 85 v6 M110 86 v5" stroke={tinta} strokeWidth="1.8" strokeLinecap="round" />
-        <path d="M99 95 h14" stroke={tinta} strokeWidth="3" strokeLinecap="round" />
-      </motion.g>
-    </svg>
+      {/* brilho nas lentes dos óculos */}
+      <motion.span
+        className="pointer-events-none absolute left-[38%] top-[36%] h-[10%] w-[4%] rotate-45 rounded-full bg-white/90 blur-[1px]"
+        animate={{ opacity: [0, 0, 1, 0, 0], x: [0, 0, 6, 12, 12] }}
+        transition={{ duration: 3, repeat: Infinity, times: [0, 0.6, 0.7, 0.8, 1] }}
+      />
+      {/* "fala": ondinhas saindo do microfone */}
+      {falando && (
+        <motion.span
+          className="pointer-events-none absolute left-[22%] top-[58%] h-3 w-3 rounded-full border-2 border-teal-300"
+          animate={{ scale: [0.4, 1.6], opacity: [0.9, 0] }}
+          transition={{ duration: 0.9, repeat: Infinity, ease: "easeOut" }}
+        />
+      )}
+    </motion.div>
   );
 }
 
@@ -107,7 +68,7 @@ export default function Bichinho({ pausado }: { pausado: boolean }) {
   const [irisVisivel, setIrisVisivel] = useState(false);
   const circuloRef = useRef<HTMLDivElement | null>(null);
 
-  // íris de tela cheia: um buraco que fecha em volta do Bit, como no fim dos desenhos antigos
+  // íris de tela cheia: um buraco que fecha em volta do mascote, como no fim dos desenhos antigos
   const cx = useMotionValue(0);
   const cy = useMotionValue(0);
   const raio = useMotionValue(0);
@@ -194,22 +155,22 @@ export default function Bichinho({ pausado }: { pausado: boolean }) {
             className={`fixed bottom-20 z-30 flex items-end gap-3 md:bottom-28 ${esquerda ? "left-3 md:left-36 flex-row" : "right-3 md:right-36 flex-row-reverse"}`}
             onClick={sair}
           >
-            {/* círculo onde o Bit aparece */}
+            {/* círculo onde o mascote aparece */}
             <motion.div
               ref={circuloRef}
               initial={{ clipPath: "circle(0% at 50% 50%)" }}
               animate={{ clipPath: "circle(50% at 50% 50%)" }}
               transition={{ duration: 0.7, ease: [0.65, 0, 0.35, 1] }}
-              className="relative h-28 w-28 shrink-0 overflow-hidden rounded-full border-[3px] border-blue-400 bg-[radial-gradient(circle_at_50%_35%,#1e3a8a,#0b1220_70%)] shadow-[0_0_0_3px_#0b0b0b,0_0_40px_rgba(59,130,246,0.6)] md:h-36 md:w-36"
+              className="relative h-28 w-28 shrink-0 overflow-hidden rounded-full border-[3px] border-teal-300 bg-[radial-gradient(circle_at_50%_35%,#134e4a,#0b1220_70%)] shadow-[0_0_0_3px_#0b0b0b,0_0_40px_rgba(45,212,191,0.55)] md:h-36 md:w-36"
             >
               <motion.div
                 initial={{ y: "80%", scaleX: 1, scaleY: 1 }}
                 animate={{ y: ["80%", "-4%", "14%", "10%"], scaleX: [1, 0.82, 1.18, 1], scaleY: [1, 1.22, 0.85, 1] }}
                 transition={{ delay: 0.45, duration: 0.7, times: [0, 0.45, 0.75, 1], ease: "easeOut" }}
                 style={{ originY: 1 }}
-                className="absolute inset-x-3 bottom-0 top-3"
+                className="absolute inset-x-2 -bottom-3 top-3"
               >
-                <Bit falando={!aparicao.saindo} />
+                <Mascote falando={!aparicao.saindo} />
               </motion.div>
             </motion.div>
 
@@ -254,7 +215,7 @@ export default function Bichinho({ pausado }: { pausado: boolean }) {
         )}
       </AnimatePresence>
 
-      {/* íris de tela cheia fechando no Bit */}
+      {/* íris de tela cheia fechando no mascote */}
       <AnimatePresence>
         {irisVisivel && (
           <motion.div
