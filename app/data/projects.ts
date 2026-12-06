@@ -88,11 +88,13 @@ export const projetos: Projeto[] = [
         data: "2026-03-16",
     },
     {
-        nome: "Jogo em Unity",
-        descricao: "Projeto de jogo em Unity em desenvolvimento, com modelos feitos no Blender.",
-        tech: "C# • Unity • Blender",
-        status: "Em desenvolvimento",
-        data: "2026-03-17",
+        nome: "Fábrica Zero",
+        descricao: "Jogo de tiro em primeira pessoa no estilo dos clássicos dos anos 90 que roda direto no navegador. Escape de uma fábrica dominada por robôs: portas com cartão, barris explosivos, duas armas e controles para celular e computador. Motor de raycasting, arte e sons feitos 100% em código.",
+        tech: "TypeScript • Canvas • Raycasting • Web Audio",
+        demo: "/fabrica-zero",
+        demoLabel: "Jogar",
+        status: "Novo",
+        data: "2026-12-05",
     },
     {
         nome: "Portfólio Pessoal",
