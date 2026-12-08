@@ -8,6 +8,8 @@ export type Projeto = {
     data?: string;
     destaque?: boolean;
     status?: string;
+    /** pontos principais, mostrados nos projetos em destaque */
+    pontos?: string[];
 };
 
 export const projetos: Projeto[] = [
@@ -20,6 +22,12 @@ export const projetos: Projeto[] = [
         destaque: true,
         status: "Em desenvolvimento",
         data: "2026-12-05",
+        pontos: [
+            "Atendimento 24h no WhatsApp pela API oficial da Meta e nas perguntas dos anúncios do Mercado Livre",
+            "Base de conhecimento, coleta de leads e passagem para atendente humano",
+            "Painel SaaS com cobrança por assinatura via Mercado Pago",
+            "LLM Claude integrado com controle de custo por token",
+        ],
     },
     {
         nome: "Dokstar - Jogo Android",
@@ -31,18 +39,33 @@ export const projetos: Projeto[] = [
         destaque: true,
         status: "Em desenvolvimento",
         data: "2026-12-05",
+        pontos: [
+            "Roguelite de ação 2D em Godot 4 com fases geradas por salas e chefes",
+            "Arte, sons e músicas gerados por scripts próprios em Python",
+            "APK compilado e publicado automaticamente a cada versão com GitHub Actions",
+        ],
+    },
+    {
+        nome: "Fábrica Zero",
+        descricao: "Jogo de tiro em primeira pessoa no estilo dos clássicos dos anos 90 que roda direto no navegador. Escape de uma fábrica dominada por robôs: portas com cartão, barris explosivos, duas armas e controles para celular e computador. Motor de raycasting, arte e sons feitos 100% em código.",
+        tech: "TypeScript • Canvas • Raycasting • Web Audio",
+        demo: "/fabrica-zero",
+        demoLabel: "Jogar",
+        status: "Novo",
+        data: "2026-12-05",
+    },
+    {
+        nome: "Simulador de Investimentos e API do Banco",
+        descricao: "Acessa a API do banco para calcular CDBs com base na taxa Selic e nos aportes mensais.",
+        tech: "Next.js • React • Tailwind CSS",
+        github: "https://github.com/brunolealx/simulador-investimento-cdb",
+        demo: "https://calculatoracdb.lealcreativex.com"
     },
     {
         nome: "Top Conexões - Loja Virtual",
         descricao: "E-commerce desenvolvido para venda de produtos e acessórios, com navegação rápida e design focado em conversão. Produtos também vendidos no Mercado Livre.",
         tech: "Next.js • JavaScript • E-commerce",
         demo: "https://www.topconexoes.com",
-    },
-    {
-        nome: "Site do Fabinho Frejat",
-        descricao: "Site oficial do cantor Fabinho Frejat, com informações, músicas e agenda de shows",
-        tech: "HTML • CSS • JavaScript • CMS",
-        demo: "https://fabinhofrejat.com",
     },
     {
         nome: "Badge Manager",
@@ -52,7 +75,7 @@ export const projetos: Projeto[] = [
         data: "2026-06-03"
     },
     {
-        nome: "Repositório Outframe",
+        nome: "Outframe",
         descricao: "Engine clean-room para Windows focada em upscaling e apresentação de jogos, com captura de janelas, renderização em tela sem bordas e presets de baixa latência.",
         tech: "C++ • CMake • Win32 • Windows API",
         github: "https://github.com/brunolealx/Outframe",
@@ -65,13 +88,6 @@ export const projetos: Projeto[] = [
         github: "https://github.com/brunolealx/MERCADO-VS1",
         demo: "https://github.com/brunolealx/MERCADO-VS1/archive/refs/heads/main.zip",
         demoLabel: "Baixar",
-    },
-    {
-        nome: "Simulador de Investimentos e API do Banco",
-        descricao: "Acessa a API do banco para calcular CDBs com base na taxa Selic e nos aportes mensais.",
-        tech: "Next.js • React • Tailwind CSS",
-        github: "https://github.com/brunolealx/simulador-investimento-cdb",
-        demo: "https://calculatoracdb.lealcreativex.com"
     },
     {
         nome: "Memória Extreme",
@@ -88,13 +104,10 @@ export const projetos: Projeto[] = [
         data: "2026-03-16",
     },
     {
-        nome: "Fábrica Zero",
-        descricao: "Jogo de tiro em primeira pessoa no estilo dos clássicos dos anos 90 que roda direto no navegador. Escape de uma fábrica dominada por robôs: portas com cartão, barris explosivos, duas armas e controles para celular e computador. Motor de raycasting, arte e sons feitos 100% em código.",
-        tech: "TypeScript • Canvas • Raycasting • Web Audio",
-        demo: "/fabrica-zero",
-        demoLabel: "Jogar",
-        status: "Novo",
-        data: "2026-12-05",
+        nome: "Site do Fabinho Frejat",
+        descricao: "Site oficial do cantor Fabinho Frejat, com informações, músicas e agenda de shows.",
+        tech: "HTML • CSS • JavaScript • CMS",
+        demo: "https://fabinhofrejat.com",
     },
     {
         nome: "Portfólio Pessoal",
@@ -142,4 +155,15 @@ export const aprendizadosIA: TopicoIA[] = [
         descricao: "Usei IA como par de programação para criar sites, apps e o jogo Dokstar: do código à geração procedural de arte e áudio por scripts, com publicação automática de versões.",
         tags: ["Pair programming", "Geração procedural", "CI/CD", "Godot"],
     },
+];
+
+export type GrupoStack = { grupo: string; itens: string[] };
+
+// tecnologias usadas nos projetos acima
+export const stack: GrupoStack[] = [
+    { grupo: "Front-end", itens: ["Next.js", "React", "TypeScript", "JavaScript", "Tailwind CSS", "HTML e CSS", "Framer Motion"] },
+    { grupo: "Back-end e dados", itens: ["Supabase", "PostgreSQL", "APIs REST", "Webhooks", "Python", "Java"] },
+    { grupo: "Inteligência artificial", itens: ["API da Anthropic (Claude)", "Engenharia de prompt", "Agentes e MCP", "Chatbots de atendimento"] },
+    { grupo: "Mobile, desktop e jogos", itens: ["Android (Java)", "Godot 4 e GDScript", "C#", "C++ e Win32", "Canvas e Web Audio"] },
+    { grupo: "Ferramentas", itens: ["Git e GitHub", "GitHub Actions", "Vercel", "WhatsApp Cloud API", "Mercado Pago"] },
 ];

@@ -44,6 +44,14 @@ type P = { x: number; y: number; vx: number; vy: number; r: number; a: number; t
 export default function ClimaFundo() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [info, setInfo] = useState<Info | null>(null);
+  const [escondido, setEscondido] = useState(false);
+
+  // esconde o selo do clima quando o visitante rola a página, para não cobrir o conteúdo
+  useEffect(() => {
+    const onScroll = () => setEscondido(window.scrollY > 80);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // busca o clima (ou usa ?clima= para demonstração)
   useEffect(() => {
@@ -311,7 +319,7 @@ export default function ClimaFundo() {
       <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 z-0" aria-hidden="true" />
 
       {info && (
-        <div className="pointer-events-none fixed bottom-5 left-1/2 z-30 -translate-x-1/2 md:left-auto md:right-8 md:bottom-8 md:translate-x-0">
+        <div className={`pointer-events-none fixed bottom-5 left-1/2 z-30 -translate-x-1/2 md:left-auto md:right-8 md:bottom-8 md:translate-x-0 transition-opacity duration-300 ${escondido ? "opacity-0" : "opacity-100"}`}>
           <div className="flex items-center gap-2 whitespace-nowrap rounded-full border border-blue-400/40 bg-black/70 px-4 py-2 text-xs text-blue-200 shadow-[0_0_20px_rgba(59,130,246,0.25)] backdrop-blur-sm sm:text-sm">
             <span aria-hidden="true">{ICONES[info.clima]}</span>
             {info.cidade && <span className="font-semibold text-white">{info.cidade}</span>}
