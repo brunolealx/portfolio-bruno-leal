@@ -13,6 +13,7 @@ const inter = Inter({ subsets: ["latin"], weight: ["400", "600"] });
 
 const FOTO = "/bruno-perfil.jpeg";
 const GITHUB = "https://github.com/brunolealx";
+const CV = "/cv-bruno-leal.pdf";
 
 const SECOES = [
   { id: "sobre", rotulo: "Sobre" },
@@ -259,6 +260,7 @@ export default function Home() {
           <a href="#habilidades" className={btnPrincipal}>Habilidades</a>
           <a href="#certificados" className={`${btnPrincipal} md:hidden`}>Certificados</a>
           <a href="#contato" className={btnPrincipal}>Contato</a>
+          <a href={CV} download="CV-Bruno-Leal.pdf" className={`${btnCheio} col-span-2 md:col-span-1 md:px-10 md:py-4`}>Baixar CV</a>
         </motion.div>
 
         <motion.a
@@ -391,6 +393,9 @@ export default function Home() {
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <a href="#contato" className={btnCheio}>Fale comigo</a>
+                <a href={CV} download="CV-Bruno-Leal.pdf" className={btnPrincipal.replace("md:px-10 md:py-4", "")}>
+                  Baixar CV
+                </a>
                 <a href="https://www.linkedin.com/in/brunolealx" target="_blank" rel="noopener noreferrer" className={btnPrincipal.replace("md:px-10 md:py-4", "")}>
                   LinkedIn
                 </a>
@@ -541,6 +546,9 @@ export default function Home() {
               </a>
               <a href="mailto:lealbruno759@gmail.com" className={btnPrincipal.replace("md:px-10 md:py-4", "")}>
                 Enviar e-mail
+              </a>
+              <a href={CV} download="CV-Bruno-Leal.pdf" className={btnPrincipal.replace("md:px-10 md:py-4", "")}>
+                Baixar CV
               </a>
             </div>
             <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
