@@ -46,13 +46,13 @@ export const projetos: Projeto[] = [
         ],
     },
     {
-        nome: "Fábrica Zero",
-        descricao: "Jogo de tiro em primeira pessoa no estilo dos clássicos dos anos 90 que roda direto no navegador. Escape de uma fábrica dominada por robôs: portas com cartão, barris explosivos, duas armas e controles para celular e computador. Motor de raycasting, arte e sons feitos 100% em código.",
+        nome: "Escape from a Fábrica",
+        descricao: "Jogo de tiro em primeira pessoa no estilo dos clássicos dos anos 90 que roda direto no navegador. Escape de uma fábrica dominada por robôs em dois setores: espada térmica, rebitadora e escopeta, portas com cartão, barris explosivos e controles para celular e computador. Motor de raycasting com iluminação por lâmpadas, luzes dinâmicas e partículas; arte e sons feitos 100% em código.",
         tech: "TypeScript • Canvas • Raycasting • Web Audio",
-        demo: "/fabrica-zero",
+        demo: "/escape-from-a-fabrica",
         demoLabel: "Jogar",
         status: "Novo",
-        data: "2026-12-05",
+        data: "2026-12-09",
     },
     {
         nome: "Simulador de Investimentos e API do Banco",
