@@ -1,4 +1,4 @@
-// Sons do FÁBRICA ZERO gerados na hora com Web Audio (sem arquivos).
+// Sons do ESCAPE FROM A FÁBRICA gerados na hora com Web Audio (sem arquivos).
 
 export class Som {
   private ctx: AudioContext | null = null;
@@ -117,6 +117,20 @@ export class Som {
   }
   vazio() {
     this.tom(1200, 0.03, 0.08, "square");
+  }
+  // lâmina térmica: zunido do golpe, pancada na carne metálica e batida na parede
+  espadaGolpe() {
+    this.ruido(0.22, 1800, 0.32, "bandpass", 500);
+    this.tom(420, 0.18, 0.05, "sawtooth", 160);
+  }
+  espadaAcerto() {
+    this.ruido(0.18, 5200, 0.35, "bandpass", 1400);
+    this.tom(1250, 0.2, 0.09, "triangle", 980);
+    this.tom(160, 0.16, 0.22, "square", 60);
+  }
+  espadaParede() {
+    this.tom(1900, 0.25, 0.08, "triangle", 1700);
+    this.ruido(0.08, 6000, 0.18, "highpass", 3000);
   }
   impacto() {
     this.ruido(0.06, 4000, 0.12, "highpass", 2000);

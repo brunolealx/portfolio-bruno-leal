@@ -1,4 +1,4 @@
-// Arte do FÁBRICA ZERO, toda gerada por código (nenhum arquivo de imagem).
+// Arte do ESCAPE FROM A FÁBRICA, toda gerada por código (nenhum arquivo de imagem).
 // Texturas de parede 64x64, sprites 64x64 com transparência, armas e rosto do HUD.
 
 export type Tex = { w: number; h: number; px: Uint32Array };
@@ -780,7 +780,7 @@ export function criarSprites() {
 
 /* ============ armas (vista em primeira pessoa) ============ */
 
-export type ArmaVisual = { normal: HTMLCanvasElement; tiro: HTMLCanvasElement };
+export type ArmaVisual = { normal: HTMLCanvasElement; tiro: HTMLCanvasElement; golpe?: HTMLCanvasElement[] };
 
 function mao(ctx: CanvasRenderingContext2D, x: number, y: number) {
   ctx.fillStyle = "#2a2d33";
@@ -854,8 +854,110 @@ function desenharEscopetaFPS(tiro: boolean): HTMLCanvasElement {
   return c;
 }
 
+/* ---------- Lâmina Térmica (espada) ---------- */
+
+// polígono da lâmina no eixo x local (0 = guarda, comp = ponta)
+function caminhoLamina(ctx: CanvasRenderingContext2D, comp: number) {
+  ctx.beginPath();
+  ctx.moveTo(6, -6);
+  ctx.lineTo(comp - 16, -6);
+  ctx.lineTo(comp, 0);
+  ctx.lineTo(comp - 16, 6);
+  ctx.lineTo(6, 6);
+  ctx.closePath();
+}
+
+function desenharLamina(ctx: CanvasRenderingContext2D, px: number, py: number, ang: number, comp: number) {
+  ctx.save();
+  ctx.translate(px, py);
+  // antebraço saindo da borda de baixo da tela
+  ctx.fillStyle = "#23262b";
+  ctx.beginPath();
+  ctx.moveTo(-6, -2);
+  ctx.lineTo(10, 6);
+  ctx.lineTo(44, 60);
+  ctx.lineTo(14, 70);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = "#3a3f47";
+  ctx.fillRect(4, 18, 16, 4);
+  ctx.rotate(ang);
+  // pomo e cabo
+  ctx.fillStyle = "#9aa3ad";
+  ctx.fillRect(-24, -5, 5, 10);
+  ctx.fillStyle = "#2a1d14";
+  ctx.fillRect(-19, -4, 19, 8);
+  // luva segurando o cabo
+  ctx.fillStyle = "#2a2d33";
+  ctx.fillRect(-17, -8, 14, 16);
+  ctx.fillStyle = "#3a3f47";
+  ctx.fillRect(-17, -8, 14, 3);
+  ctx.fillStyle = "#1a1c20";
+  for (let i = 0; i < 3; i++) ctx.fillRect(-15 + i * 4, -5, 1, 11);
+  // guarda com núcleo aceso
+  ctx.fillStyle = "#3a3f47";
+  ctx.fillRect(0, -14, 6, 28);
+  ctx.fillStyle = "#c9a227";
+  ctx.fillRect(1, -12, 4, 24);
+  ctx.fillStyle = "#ff6a00";
+  ctx.fillRect(2, -3, 2, 6);
+  // lâmina: aço no meio, fio superaquecido nas bordas
+  const g = ctx.createLinearGradient(0, -6, 0, 6);
+  g.addColorStop(0, "#fff1c9");
+  g.addColorStop(0.16, "#ff8a1f");
+  g.addColorStop(0.34, "#d8dde3");
+  g.addColorStop(0.6, "#9aa3ad");
+  g.addColorStop(0.84, "#6a3a1e");
+  g.addColorStop(1, "#ff6a00");
+  ctx.fillStyle = g;
+  caminhoLamina(ctx, comp);
+  ctx.fill();
+  ctx.fillStyle = "#5d656f";
+  ctx.fillRect(10, -1, comp - 34, 2);
+  ctx.fillStyle = "#ffd60a";
+  for (let x = 14; x < comp - 22; x += 11) ctx.fillRect(x, -5, 4, 1);
+  ctx.restore();
+}
+
+// rastro do golpe: lâminas fantasmas alaranjadas entre duas poses
+function rastroLamina(ctx: CanvasRenderingContext2D, de: [number, number, number], ate: [number, number, number], comp: number) {
+  for (let i = 1; i <= 5; i++) {
+    const t = i / 6;
+    ctx.save();
+    ctx.translate(de[0] + (ate[0] - de[0]) * t, de[1] + (ate[1] - de[1]) * t);
+    ctx.rotate(de[2] + (ate[2] - de[2]) * t);
+    ctx.fillStyle = `rgba(255,${120 + i * 18},40,${0.12 + t * 0.2})`;
+    caminhoLamina(ctx, comp);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+const POSES_ESPADA: [number, number, number][] = [
+  [96, 86, -2.25], // descanso
+  [110, 72, -1.7], // preparando
+  [72, 72, -2.75], // meio do golpe
+  [38, 90, -3.0], // fim do golpe
+];
+
+function desenharEspada(quadro: number): HTMLCanvasElement {
+  const { c, ctx } = canvas(128, 96);
+  const comp = 74;
+  const [x, y, a] = POSES_ESPADA[quadro];
+  desenharLamina(ctx, x, y, a, comp);
+  contorno(ctx);
+  // o rastro vem depois do contorno para ficar translúcido, sem borda preta
+  if (quadro >= 2) {
+    ctx.globalCompositeOperation = "destination-over";
+    rastroLamina(ctx, POSES_ESPADA[quadro - 1], POSES_ESPADA[quadro], comp);
+    ctx.globalCompositeOperation = "source-over";
+  }
+  return c;
+}
+
 export function criarArmas(): ArmaVisual[] {
   return [
+    { normal: desenharEspada(0), tiro: desenharEspada(2), golpe: [desenharEspada(1), desenharEspada(2), desenharEspada(3)] },
     { normal: desenharRebitadora(false), tiro: desenharRebitadora(true) },
     { normal: desenharEscopetaFPS(false), tiro: desenharEscopetaFPS(true) },
   ];

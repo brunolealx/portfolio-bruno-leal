@@ -9,7 +9,7 @@ const orbitron = Orbitron({ subsets: ["latin"], weight: ["700"] });
 
 type Tela = "menu" | "jogando" | "pausa" | "fim";
 
-export default function FabricaZero() {
+export default function EscapeFromAFabrica() {
   const areaRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const rostoRef = useRef<HTMLCanvasElement | null>(null);
@@ -59,8 +59,9 @@ export default function FabricaZero() {
     if (!area || !j) return;
     const { width, height } = area.getBoundingClientRect();
     if (!width || !height) return;
-    const H = height < 420 ? 170 : 200;
-    const W = Math.min(480, Math.max(200, Math.round((H * width) / height)));
+    // resolução maior em telas grandes, mantendo o visual de pixel
+    const H = height < 420 ? 170 : height < 720 ? 210 : 250;
+    const W = Math.min(560, Math.max(200, Math.round((H * width) / height)));
     j.redimensionar(W, H);
     setRetrato(height > width * 1.1);
   }, []);
@@ -72,6 +73,28 @@ export default function FabricaZero() {
   }, [redimensionar]);
 
   /* ---------- iniciar / pausar ---------- */
+  const proximoSetor = () => {
+    const j = jogoRef.current;
+    if (!j) return;
+    j.proximaFase();
+    setResultado(null);
+    setTela("jogando");
+    j.som.setMudo(mudo);
+    j.iniciar();
+    if (!toque) canvasRef.current?.requestPointerLock?.();
+  };
+
+  const tentarDeNovo = () => {
+    const j = jogoRef.current;
+    if (!j) return;
+    j.tentarDeNovo();
+    setResultado(null);
+    setTela("jogando");
+    j.som.setMudo(mudo);
+    j.iniciar();
+    if (!toque) canvasRef.current?.requestPointerLock?.();
+  };
+
   const comecar = () => {
     const j = jogoRef.current;
     if (!j) return;
@@ -113,6 +136,7 @@ export default function FabricaZero() {
     e.giro = 0;
     e.atirar = false;
     e.usar = false;
+    e.correr = false;
   };
 
   /* ---------- teclado e mouse ---------- */
@@ -128,6 +152,7 @@ export default function FabricaZero() {
       e.giro = (t("ArrowRight") ? 1 : 0) - (t("ArrowLeft") ? 1 : 0);
       e.atirar = t("Space") || t("ControlLeft") || t("ControlRight") || mouseAtirando;
       e.usar = t("KeyE") || t("Enter");
+      e.correr = t("ShiftLeft") || t("ShiftRight");
     };
     let mouseAtirando = false;
     const baixo = (ev: KeyboardEvent) => {
@@ -137,6 +162,7 @@ export default function FabricaZero() {
       }
       if (ev.code === "Digit1") jogoRef.current!.entrada.trocarArma = 0;
       if (ev.code === "Digit2") jogoRef.current!.entrada.trocarArma = 1;
+      if (ev.code === "Digit3") jogoRef.current!.entrada.trocarArma = 2;
       if (ev.code === "KeyQ") jogoRef.current!.entrada.proximaArma = true;
       teclas.add(ev.code);
       aplicar();
@@ -225,6 +251,8 @@ export default function FabricaZero() {
         }
         e.frente = -dy / raio;
         e.lado = dx / raio;
+        // analógico no talo = correr
+        e.correr = d >= raio;
         setPinoAnalogico((p) => (p ? { ...p, dx, dy } : p));
       } else if (giroToque.current?.id === t.identifier) {
         e.giroAcumulado += (t.clientX - giroToque.current.x) * 0.0085;
@@ -241,6 +269,7 @@ export default function FabricaZero() {
         if (e) {
           e.frente = 0;
           e.lado = 0;
+          e.correr = false;
         }
       } else if (giroToque.current?.id === t.identifier) giroToque.current = null;
     }
@@ -336,7 +365,7 @@ export default function FabricaZero() {
                 onTouchCancel={botao("atirar", false)}
                 className="h-20 w-20 rounded-full border-2 border-red-400 bg-red-600/30 text-xs font-bold text-red-100 active:bg-red-600/60"
               >
-                ATIRAR
+                {hud?.arma === 0 ? "GOLPEAR" : "ATIRAR"}
               </button>
             </div>
           </>
@@ -351,26 +380,26 @@ export default function FabricaZero() {
         {tela === "menu" && (
           <Painel>
             <p className="text-xs uppercase tracking-[0.4em] text-red-400">Bruno Leal apresenta</p>
-            <h1 className={`${orbitron.className} mt-2 text-4xl tracking-[0.12em] text-white drop-shadow-[0_0_18px_rgba(239,68,68,0.6)] sm:text-6xl`}>
-              FÁBRICA <span className="text-red-500">ZERO</span>
+            <h1 className={`${orbitron.className} mt-2 text-3xl leading-tight tracking-[0.1em] text-white drop-shadow-[0_0_18px_rgba(239,68,68,0.6)] sm:text-5xl`}>
+              ESCAPE FROM A <span className="text-red-500">FÁBRICA</span>
             </h1>
             <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-white/70">
-              As máquinas da fábrica acordaram com vontade própria. Você é o último operário do turno da noite. Ache o cartão vermelho, derrube os robôs e chegue à alavanca de saída.
+              As máquinas da fábrica acordaram com vontade própria. Você é o último operário do turno da noite, armado com uma Lâmina Térmica. Atravesse dois setores, ache os cartões vermelhos, derrube os robôs e escape pela alavanca de saída.
             </p>
             <div className="mx-auto mt-5 grid max-w-md gap-2 text-left text-xs text-white/60 sm:grid-cols-2">
               {toque ? (
                 <>
                   <p>🕹️ Lado esquerdo: andar</p>
                   <p>👉 Lado direito: arraste pra mirar</p>
-                  <p>🔴 ATIRAR · 🟢 USAR (alavanca)</p>
-                  <p>🚪 Encoste nas portas pra abrir</p>
+                  <p>🔴 ATIRAR/GOLPEAR · 🟢 USAR (alavanca)</p>
+                  <p>🗡️ ARMA troca espada/armas · analógico no talo corre</p>
                 </>
               ) : (
                 <>
-                  <p>⌨️ WASD: andar · Mouse: mirar</p>
-                  <p>🖱️ Clique ou Espaço: atirar</p>
-                  <p>E: usar · 1/2 ou Q: trocar arma</p>
-                  <p>Esc: pausar</p>
+                  <p>⌨️ WASD: andar · Shift: correr</p>
+                  <p>🖱️ Mouse: mirar · Clique/Espaço: atacar</p>
+                  <p>1 espada · 2 rebitadora · 3 escopeta · Q</p>
+                  <p>E: usar · Esc: pausar</p>
                 </>
               )}
             </div>
@@ -399,9 +428,9 @@ export default function FabricaZero() {
         {tela === "fim" && resultado && (
           <Painel>
             <h2 className={`${orbitron.className} text-3xl tracking-[0.12em] sm:text-4xl ${resultado.venceu ? "text-emerald-400" : "text-red-500"}`}>
-              {resultado.venceu ? "SETOR LIBERADO!" : "VOCÊ CAIU"}
+              {!resultado.venceu ? "VOCÊ CAIU" : resultado.ultimaFase ? "VOCÊ ESCAPOU!" : "SETOR LIBERADO!"}
             </h2>
-            {resultado.venceu && <p className="mt-2 text-sm text-white/60">Novos setores da fábrica em breve.</p>}
+            <p className="mt-2 text-sm text-white/60">{resultado.venceu && resultado.ultimaFase ? "Você saiu vivo da fábrica. Por enquanto." : resultado.fase}</p>
             <div className="mx-auto mt-5 grid max-w-sm grid-cols-3 gap-2">
               {[
                 { r: "Robôs", v: `${resultado.mortes}/${resultado.totalInimigos}` },
@@ -414,7 +443,13 @@ export default function FabricaZero() {
                 </div>
               ))}
             </div>
-            <BotaoJogo onClick={comecar}>JOGAR DE NOVO</BotaoJogo>
+            {!resultado.venceu ? (
+              <BotaoJogo onClick={tentarDeNovo}>TENTAR DE NOVO</BotaoJogo>
+            ) : resultado.ultimaFase ? (
+              <BotaoJogo onClick={comecar}>JOGAR DE NOVO</BotaoJogo>
+            ) : (
+              <BotaoJogo onClick={proximoSetor}>PRÓXIMO SETOR</BotaoJogo>
+            )}
             <Link href="/#projetos" className="mt-4 inline-block text-xs text-white/50 hover:text-white">
               ← Voltar ao portfólio
             </Link>
