@@ -1,9 +1,10 @@
 import "./globals.css"
 import type { Metadata } from "next"
-import { Inter } from "next/font/google"
-import CursorTrail from "./components/CursorTrail"
+import { Bricolage_Grotesque, Instrument_Serif, JetBrains_Mono } from "next/font/google"
 
-const inter = Inter({ subsets: ["latin"] })
+const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--fonte-display", display: "swap" })
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--fonte-serif", display: "swap" })
+const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--fonte-mono", display: "swap" })
 
 const SITE = "https://lealcreativex.com"
 const TITULO = "Bruno Leal | Engenheiro de Software focado em IA"
@@ -62,11 +63,10 @@ const pessoa = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR">
-      <body className={inter.className}>
+    <html lang="pt-BR" className={`${display.variable} ${serif.variable} ${mono.variable}`}>
+      <body className="font-display antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pessoa) }} />
         {children}
-        <CursorTrail /> {/* cursor sempre visível */}
       </body>
     </html>
   )

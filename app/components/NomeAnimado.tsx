@@ -111,10 +111,12 @@ export default function NomeAnimado({ className, ativo }: { className: string; a
         .map((el, i) => {
           if (!el || NOME[i] === " ") return null;
           const r = el.getBoundingClientRect();
-          const fonte = parseFloat(getComputedStyle(el).fontSize);
+          const estilo = getComputedStyle(el);
+          const fonte = parseFloat(estilo.fontSize);
+          const espaco = parseFloat(estilo.letterSpacing) || 0; // o espaçamento fica à direita da letra
           const altLetra = fonte * 0.72; // altura visível de uma maiúscula
           const topoLetra = r.top - base.top + (r.height - altLetra) / 2;
-          return { el, cx: r.left - base.left + (r.width - fonte * 0.12) / 2, topo: topoLetra, alt: altLetra };
+          return { el, cx: r.left - base.left + (r.width - espaco) / 2, topo: topoLetra, alt: altLetra };
         })
         .filter((l): l is NonNullable<typeof l> => l !== null);
       if (!letras.length) return;
@@ -251,10 +253,10 @@ export default function NomeAnimado({ className, ativo }: { className: string; a
           ref={(el) => {
             letrasRef.current[i] = el;
           }}
-          className="inline-block"
+          className={c === " " ? undefined : "inline-block"}
           aria-hidden="true"
         >
-          {c === " " ? " " : c}
+          {c}
         </span>
       ))}
 
@@ -283,7 +285,7 @@ export default function NomeAnimado({ className, ativo }: { className: string; a
               <p className="relative text-[10px] sm:text-xs font-semibold normal-case leading-tight text-black" style={{ letterSpacing: 0 }}>
                 “{aparicao.frase.texto}”
               </p>
-              <p className="relative mt-0.5 text-[8px] sm:text-[10px] font-bold uppercase text-blue-600" style={{ letterSpacing: "0.08em" }}>
+              <p className="relative mt-0.5 text-[8px] sm:text-[10px] font-bold uppercase text-brasa" style={{ letterSpacing: "0.08em" }}>
                 {aparicao.frase.autor}
               </p>
             </motion.div>
@@ -297,7 +299,7 @@ export default function NomeAnimado({ className, ativo }: { className: string; a
             animate={{ y: ["0%", "-14%", "0%"], rotate: [-4, 4, -4] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
           >
-            <div className="h-full w-full drop-shadow-[0_0_8px_rgba(147,197,253,0.75)]" style={{ transform: "scaleX(var(--vira, 1))" }}>
+            <div className="h-full w-full drop-shadow-[3px_4px_0_rgba(20,20,18,0.18)]" style={{ transform: "scaleX(var(--vira, 1))" }}>
               {aparicao && <Fantasma />}
             </div>
           </motion.div>
