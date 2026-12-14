@@ -14,29 +14,20 @@ export default function Imagem() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          background: "radial-gradient(circle at 50% 40%, #0b1a3a 0%, #000 70%)",
-          color: "white",
+          justifyContent: "space-between",
+          padding: "64px 72px",
+          background: "#f2eee5",
+          color: "#141412",
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ fontSize: 96, fontWeight: 800, letterSpacing: 24 }}>BRUNO LEAL</div>
-        <div style={{ marginTop: 24, fontSize: 40, color: "#60a5fa" }}>Engenheiro de Software focado em IA</div>
-        <div style={{ marginTop: 20, fontSize: 28, color: "rgba(255,255,255,0.65)" }}>
-          Next.js · React · TypeScript · IA aplicada a produtos reais
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: "#4a4740" }}>
+          <span>Engenheiro de software / IA aplicada</span>
+          <span>lealcreativex.com</span>
         </div>
-        <div
-          style={{
-            marginTop: 48,
-            padding: "12px 32px",
-            border: "2px solid #60a5fa",
-            borderRadius: 12,
-            fontSize: 28,
-            color: "#93c5fd",
-          }}
-        >
-          lealcreativex.com
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ fontSize: 168, fontWeight: 800, letterSpacing: -6, lineHeight: 0.9 }}>BRUNO LEAL</div>
+          <div style={{ marginTop: 28, fontSize: 40, color: "#e2482b" }}>Produtos com IA que gente de verdade usa.</div>
         </div>
       </div>
     ),

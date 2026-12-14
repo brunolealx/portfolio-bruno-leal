@@ -2,23 +2,20 @@
 
 import { useState, useEffect, type ReactNode } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
-import { Orbitron, Inter } from "next/font/google";
+import { motion, AnimatePresence, MotionConfig } from "framer-motion";
 import { projetos, aprendizadosIA, stack, type Projeto } from "./data/projects";
-import ClimaFundo from "./components/ClimaFundo";
 import NomeAnimado from "./components/NomeAnimado";
-
-const orbitron = Orbitron({ subsets: ["latin"], weight: ["700"] });
-const inter = Inter({ subsets: ["latin"], weight: ["400", "600"] });
+import ClimaAgora from "./components/ClimaAgora";
 
 const FOTO = "/bruno-perfil.jpeg";
 const GITHUB = "https://github.com/brunolealx";
+const LINKEDIN = "https://www.linkedin.com/in/brunolealx";
 const CV = "/cv-bruno-leal.pdf";
 
 const SECOES = [
+  { id: "trabalho", rotulo: "Trabalho" },
   { id: "sobre", rotulo: "Sobre" },
-  { id: "projetos", rotulo: "Projetos" },
-  { id: "habilidades", rotulo: "Habilidades" },
+  { id: "ferramentas", rotulo: "Ferramentas" },
   { id: "certificados", rotulo: "Certificados" },
   { id: "contato", rotulo: "Contato" },
 ];
@@ -86,75 +83,57 @@ const contatos = [
 const destaques = projetos.filter((p) => p.destaque);
 const outros = projetos.filter((p) => !p.destaque);
 
-const btnPrincipal =
-  "bg-black/60 backdrop-blur-sm px-6 py-3 md:px-10 md:py-4 border border-blue-400 text-blue-400 rounded-md hover:bg-blue-400 hover:text-black active:bg-blue-400 active:text-black transition-all duration-300 shadow-lg hover:shadow-[0_0_40px_#3b82f6] font-semibold text-center";
-
-const btnCheio =
-  "bg-blue-400 text-black px-6 py-3 rounded-md font-semibold border border-blue-400 hover:bg-blue-300 hover:shadow-[0_0_40px_#3b82f6] transition-all duration-300 text-center";
-
-const btnPequeno =
-  "text-sm text-blue-400 border border-blue-400 px-4 py-2 rounded-md hover:bg-blue-400 hover:text-black active:bg-blue-400 active:text-black transition-all duration-300 hover:shadow-[0_0_40px_#3b82f6]";
-
 const externo = (href: string) =>
   href.startsWith("/") || href.startsWith("mailto:") ? {} : { target: "_blank", rel: "noopener noreferrer" };
 
-function Secao({ id, titulo, sub, children }: { id: string; titulo: string; sub?: string; children: ReactNode }) {
+const ano = (p: Projeto) => (p.data ? p.data.slice(0, 4) : "—");
+const techs = (tech: string) => tech.split("•").map((t) => t.trim());
+
+// botões
+const btnTinta =
+  "inline-flex items-center gap-2 rounded-full bg-tinta px-6 py-3.5 text-sm font-semibold text-papel transition-colors duration-200 hover:bg-brasa focus-visible:bg-brasa sm:text-base";
+const btnContorno =
+  "inline-flex items-center gap-2 rounded-full border-[1.5px] border-tinta px-6 py-3.5 text-sm font-semibold transition-colors duration-200 hover:bg-tinta hover:text-papel sm:text-base";
+
+const Seta = ({ className = "" }: { className?: string }) => (
+  <svg viewBox="0 0 20 20" className={`h-[0.9em] w-[0.9em] ${className}`} fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <path d="M5 15L15 5M7 5h8v8" strokeLinecap="square" />
+  </svg>
+);
+
+function Aparece({ children, className = "", atraso = 0 }: { children: ReactNode; className?: string; atraso?: number }) {
   return (
-    <section id={id} className="relative z-10 scroll-mt-20 px-5 py-20 sm:py-28">
-      <div className="mx-auto w-full max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6 }}
-          className="mb-10 sm:mb-14 text-center"
-        >
-          <h2 className={`${orbitron.className} text-3xl sm:text-4xl md:text-5xl text-blue-400 drop-shadow-md`}>{titulo}</h2>
-          {sub && <p className={`${inter.className} mt-4 text-sm sm:text-base text-white/60 max-w-2xl mx-auto`}>{sub}</p>}
-        </motion.div>
-        {children}
+    <motion.div
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.7, delay: atraso, ease: [0.22, 1, 0.36, 1] }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function Cabecalho({ n, titulo, nota }: { n: string; titulo: ReactNode; nota?: string }) {
+  return (
+    <Aparece className="mb-12 border-t-[1.5px] border-tinta pt-5 sm:mb-16">
+      <div className="grid gap-4 md:grid-cols-12">
+        <span className="font-mono text-xs text-cinza md:col-span-2">({n})</span>
+        <h2 className="text-[clamp(2.4rem,6.5vw,5.5rem)] font-bold leading-[0.95] tracking-[-0.035em] md:col-span-7">{titulo}</h2>
+        {nota && <p className="max-w-xs self-end text-sm leading-relaxed text-tinta-2 md:col-span-3 md:justify-self-end">{nota}</p>}
       </div>
-    </section>
-  );
-}
-
-function Tags({ tech }: { tech: string }) {
-  return (
-    <div className="flex flex-wrap gap-2">
-      {tech.split("•").map((t) => (
-        <span key={t} className="text-xs bg-white/10 px-2 py-1 rounded-md">
-          {t.trim()}
-        </span>
-      ))}
-    </div>
-  );
-}
-
-function Links({ projeto }: { projeto: Projeto }) {
-  if (!projeto.github && !projeto.demo) return null;
-  return (
-    <div className="flex flex-wrap gap-3 mt-auto pt-2">
-      {projeto.demo && (
-        <a href={projeto.demo} className={btnPequeno} {...externo(projeto.demo)}>
-          {projeto.demoLabel ?? "Ver projeto"}
-        </a>
-      )}
-      {projeto.github && (
-        <a href={projeto.github} className={btnPequeno} {...externo(projeto.github)}>
-          Código no GitHub
-        </a>
-      )}
-    </div>
+    </Aparece>
   );
 }
 
 export default function Home() {
-  const [rolou, setRolou] = useState(false);
+  const [noTopo, setNoTopo] = useState(true);
   const [certAberto, setCertAberto] = useState<number | null>(null);
 
-  // mostra a barra de navegação depois que o visitante sai da tela inicial
+  // o fantasminha só aparece enquanto o nome está na tela
   useEffect(() => {
-    const onScroll = () => setRolou(window.scrollY > window.innerHeight * 0.6);
+    const onScroll = () => setNoTopo(window.scrollY < window.innerHeight * 0.6);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -183,478 +162,496 @@ export default function Home() {
   const cert = certAberto !== null ? certificados[certAberto] : null;
 
   return (
-    <main className={`${inter.className} relative bg-black text-white cursor-none overflow-x-hidden`}>
-      <ClimaFundo />
+    <MotionConfig reducedMotion="user">
+      <main className="papel-grao relative overflow-x-clip bg-papel text-tinta">
+        {/* ===== Barra de navegação ===== */}
+        <nav
+          className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${noTopo ? "bg-transparent" : "border-b border-tinta/15 bg-papel/90 backdrop-blur-md"}`}
+          aria-label="Navegação principal"
+        >
+          <div className="mx-auto flex max-w-[1400px] items-center gap-6 px-5 py-4 sm:px-8">
+            <a href="#inicio" className="shrink-0 text-base font-bold tracking-tight">
+              Bruno Leal<span className="text-brasa">.</span>
+            </a>
+            <div className="ml-auto hidden gap-7 font-mono text-[13px] md:flex">
+              {SECOES.map((s) => (
+                <a key={s.id} href={`#${s.id}`} className="link-risco">
+                  {s.rotulo}
+                </a>
+              ))}
+            </div>
+            <a href="#contato" className="ml-auto inline-flex items-center gap-2 rounded-full border border-tinta/25 px-3.5 py-1.5 font-mono text-xs md:ml-0">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brasa opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-brasa" />
+              </span>
+              Disponível
+            </a>
+          </div>
+        </nav>
 
-      {/* ===== Barra de navegação ===== */}
-      <AnimatePresence>
-        {rolou && (
-          <motion.nav
-            initial={{ y: -70, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -70, opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-x-0 top-0 z-50 border-b border-blue-400/20 bg-black/80 backdrop-blur-md"
-            aria-label="Navegação principal"
+        {/* ===== Início ===== */}
+        <section id="inicio" className="relative mx-auto flex min-h-[100svh] max-w-[1400px] flex-col justify-end px-5 pb-10 pt-28 sm:px-8 sm:pb-14">
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="mb-4 flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-tinta-2 sm:text-sm"
           >
-            <div className="mx-auto flex max-w-6xl items-center gap-4 px-5 py-3">
-              <a href="#inicio" className={`${orbitron.className} shrink-0 text-sm tracking-[0.25em] text-white hover:text-blue-300`}>
-                BRUNO LEAL
-              </a>
-              <div className="ml-auto flex gap-4 overflow-x-auto text-sm text-white/70 sm:gap-6 [scrollbar-width:none]">
-                {SECOES.map((s) => (
-                  <a key={s.id} href={`#${s.id}`} className="shrink-0 hover:text-blue-300 transition-colors">
-                    {s.rotulo}
-                  </a>
-                ))}
+            <span>Engenheiro de software</span>
+            <span className="text-cinza">/</span>
+            <span>IA aplicada</span>
+            <span className="text-cinza">/</span>
+            <span>Sorocaba, SP</span>
+          </motion.p>
+
+          <NomeAnimado
+            ativo={noTopo && certAberto === null}
+            className="relative -ml-[0.04em] text-[23vw] md:whitespace-nowrap md:text-[clamp(3.2rem,15.2vw,16rem)] font-extrabold uppercase leading-[0.82] tracking-[-0.045em]"
+          />
+
+          <div className="mt-10 grid gap-10 sm:mt-14 md:grid-cols-12 md:items-end">
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.35 }}
+              className="text-[clamp(1.45rem,2.7vw,2.4rem)] font-medium leading-[1.12] tracking-[-0.02em] md:col-span-8"
+            >
+              Construo produtos com{" "}
+              <em className="font-serif text-[1.12em] font-normal italic text-brasa">inteligência artificial</em> que gente de verdade usa: de uma atendente
+              que vende pelo WhatsApp a um jogo para Android.
+            </motion.p>
+
+            <motion.figure
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.5 }}
+              className="flex items-end gap-4 md:col-span-4 md:justify-self-end"
+            >
+              <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-[4px] sm:h-32 sm:w-32">
+                <Image src={FOTO} alt="Foto de Bruno Leal" fill sizes="128px" className="object-cover" priority />
               </div>
-            </div>
-          </motion.nav>
-        )}
-      </AnimatePresence>
+              <figcaption className="pb-1 font-mono text-[11px] leading-relaxed text-tinta-2">
+                Bruno Leal, 2026
+                <br />
+                Formado em Eng. de Software
+                <ClimaAgora className="mt-2 max-w-[14rem] text-cinza" />
+              </figcaption>
+            </motion.figure>
+          </div>
 
-      {/* ===== Início ===== */}
-      <section id="inicio" className="relative z-10 flex min-h-[100dvh] flex-col items-center justify-center px-5 py-24 md:py-0">
-        <motion.span
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="mb-6 flex items-center gap-2 rounded-full border border-emerald-400/40 bg-black/60 px-4 py-1.5 text-xs sm:text-sm text-emerald-300 backdrop-blur-sm"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-          </span>
-          Disponível para novas oportunidades
-        </motion.span>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.65 }}
+            className="mt-10 flex flex-wrap items-center gap-3 border-t border-tinta/15 pt-6"
+          >
+            <a href="#trabalho" className={btnTinta}>
+              Ver trabalhos <span aria-hidden="true">↓</span>
+            </a>
+            <a href={CV} download="CV-Bruno-Leal.pdf" className={btnContorno}>
+              Baixar CV
+            </a>
+            <a href={`${GITHUB}?tab=repositories`} {...externo(GITHUB)} className="link-risco ml-1 inline-flex items-center gap-1 font-mono text-sm">
+              GitHub <Seta />
+            </a>
+            <a href={LINKEDIN} {...externo(LINKEDIN)} className="link-risco ml-3 inline-flex items-center gap-1 font-mono text-sm">
+              LinkedIn <Seta />
+            </a>
+          </motion.div>
+        </section>
 
-        <NomeAnimado
-          ativo={!rolou && certAberto === null}
-          className={`${orbitron.className} relative text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-[0.2em] sm:tracking-[0.35em] mb-5 md:mb-6 text-center text-white drop-shadow-md`}
-        />
+        {/* ===== Trabalho ===== */}
+        <section id="trabalho" className="mx-auto max-w-[1400px] scroll-mt-16 px-5 py-24 sm:px-8 sm:py-32">
+          <Cabecalho
+            n="01"
+            titulo={
+              <>
+                Trabalho <span className="font-serif font-normal italic">selecionado</span>
+              </>
+            }
+            nota="Os dois primeiros são onde estou colocando mais energia agora. O resto é a estrada até aqui."
+          />
 
-        <motion.p
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 0.85, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="text-base md:text-lg text-white/80 mb-3 text-center max-w-md md:max-w-2xl leading-relaxed"
-        >
-          Engenheiro de Software focado em Inteligência Artificial
-        </motion.p>
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 0.6 }}
-          transition={{ duration: 0.8, delay: 0.45 }}
-          className="text-sm md:text-base text-white/60 mb-10 md:mb-12 text-center max-w-md md:max-w-2xl"
-        >
-          Full stack com Next.js, React e TypeScript · IA aplicada a produtos reais · Sorocaba, SP
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
-          className="grid w-full max-w-sm grid-cols-2 gap-3 md:flex md:w-auto md:max-w-none md:gap-12"
-        >
-          <a href="#projetos" className={btnPrincipal}>Projetos</a>
-          <a href="#habilidades" className={btnPrincipal}>Habilidades</a>
-          <a href="#certificados" className={`${btnPrincipal} md:hidden`}>Certificados</a>
-          <a href="#contato" className={btnPrincipal}>Contato</a>
-          <a href={CV} download="CV-Bruno-Leal.pdf" className={`${btnCheio} col-span-2 md:col-span-1 md:px-10 md:py-4`}>Baixar CV</a>
-        </motion.div>
-
-        <motion.a
-          href="#sobre"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1, y: [0, 8, 0] }}
-          transition={{ opacity: { delay: 1.2 }, y: { repeat: Infinity, duration: 2, ease: "easeInOut" } }}
-          className="absolute bottom-20 md:bottom-10 left-1/2 -translate-x-1/2 text-blue-300/80 hover:text-blue-300"
-          aria-label="Rolar para conhecer mais"
-        >
-          <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M6 9l6 6 6-6" />
-          </svg>
-        </motion.a>
-
-        {/* GitHub: canto superior esquerdo no celular, lateral no computador */}
-        <motion.a
-          href={`${GITHUB}?tab=repositories`}
-          target="_blank"
-          rel="noopener noreferrer"
-          initial={{ opacity: 0, x: -18 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.9 }}
-          className="absolute left-4 top-4 h-14 w-14 md:top-auto md:left-11 md:bottom-32 z-40 flex items-center justify-center rounded-full border border-blue-400 bg-black/80 text-blue-300 shadow-[0_0_22px_rgba(59,130,246,0.55)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:scale-110 hover:bg-blue-400 hover:text-black hover:shadow-[0_0_42px_#3b82f6] group"
-          aria-label="Abrir meus repositórios no GitHub"
-          title="GitHub"
-        >
-          <span className="absolute inset-[-5px] rounded-full border border-blue-400/25 transition-all duration-300 group-hover:border-blue-300/80 group-hover:shadow-[0_0_24px_rgba(59,130,246,0.85)]" />
-          <span className="absolute inset-0 rounded-full bg-blue-400/20 opacity-0 group-hover:animate-ping group-hover:opacity-70" />
-          <svg className="relative z-10 h-7 w-7 md:h-8 md:w-8 transition-transform duration-300 group-hover:rotate-12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path
-              fillRule="evenodd"
-              clipRule="evenodd"
-              d="M12 2C6.48 2 2 6.58 2 12.22c0 4.51 2.87 8.34 6.84 9.69.5.09.68-.22.68-.49v-1.9c-2.78.62-3.37-1.22-3.37-1.22-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.55-1.13-4.55-5.04 0-1.11.39-2.03 1.03-2.74-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.04A9.3 9.3 0 0 1 12 6.95c.85 0 1.7.12 2.5.34 1.9-1.32 2.74-1.04 2.74-1.04.55 1.4.2 2.44.1 2.7.64.71 1.03 1.63 1.03 2.74 0 3.92-2.34 4.78-4.57 5.03.36.32.68.94.68 1.9v2.8c0 .27.18.59.69.49A10.22 10.22 0 0 0 22 12.22C22 6.58 17.52 2 12 2Z"
-            />
-          </svg>
-        </motion.a>
-
-        {/* Certificados: botão redondo no computador (no celular fica na grade de botões) */}
-        <motion.a
-          href="#certificados"
-          initial={{ opacity: 0, x: -24 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.8 }}
-          className="hidden md:flex items-center justify-center absolute left-8 bottom-8 z-40 h-20 w-20 rounded-full border border-blue-400 bg-black/80 text-blue-300 shadow-[0_0_28px_rgba(59,130,246,0.65)] backdrop-blur-sm hover:bg-blue-400 hover:text-black hover:shadow-[0_0_50px_#3b82f6] transition-all duration-300 font-semibold group"
-          aria-label="Ver certificados"
-          title="Certificados"
-        >
-          <span className="absolute inset-[-6px] rounded-full border border-blue-400/25 group-hover:border-blue-300/70" />
-          <span className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-blue-400/30 group-hover:bg-black/30" />
-          <span className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-blue-400/30 group-hover:bg-black/30" />
-          <svg className="relative z-10 h-12 w-12" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <path d="M8 25L32 13L56 25L32 37L8 25Z" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" />
-            <path d="M20 32V41C20 46 44 46 44 41V32" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M49 28V43" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-            <path d="M49 43C46.5 46 46.5 50 46.5 52H51.5C51.5 50 51.5 46 49 43Z" fill="currentColor" />
-            <circle cx="32" cy="25" r="2.5" fill="currentColor" />
-          </svg>
-        </motion.a>
-
-        {/* Sobre mim */}
-        <motion.a
-          href="#sobre"
-          initial={{ opacity: 0, x: 24 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.8 }}
-          className="absolute right-4 top-4 h-14 w-14 md:right-8 md:top-8 md:h-20 md:w-20 z-40 flex items-center justify-center rounded-full border border-blue-400 bg-black/80 text-blue-300 shadow-[0_0_28px_rgba(59,130,246,0.65)] backdrop-blur-sm hover:bg-blue-400 hover:text-black hover:shadow-[0_0_50px_#3b82f6] transition-all duration-300 font-semibold group"
-          aria-label="Sobre mim"
-          title="Sobre mim"
-        >
-          <span className="absolute inset-[-6px] rounded-full border border-blue-400/25 group-hover:border-blue-300/70" />
-          <span className="relative z-10 block h-11 w-11 md:h-16 md:w-16 overflow-hidden rounded-full border border-blue-300/70 shadow-[0_0_18px_rgba(59,130,246,0.75)] transition-transform duration-300 group-hover:scale-110">
-            <Image
-              src={FOTO}
-              alt="Foto de Bruno Leal"
-              fill
-              sizes="64px"
-              className="object-cover transition-transform duration-300 group-hover:scale-125"
-              priority
-            />
-          </span>
-        </motion.a>
-      </section>
-
-      {/* ===== Sobre mim ===== */}
-      <div className="relative z-10 bg-gradient-to-b from-transparent via-black/85 to-black/85">
-        <Secao id="sobre" titulo="Sobre mim">
-          <div className="grid items-center gap-10 md:grid-cols-[auto_1fr] md:gap-14">
-            <div className="mx-auto h-44 w-44 overflow-hidden rounded-full border-2 border-blue-400 shadow-[0_0_35px_rgba(59,130,246,0.65)] sm:h-56 sm:w-56 md:h-64 md:w-64">
-              <Image
-                src={FOTO}
-                alt="Foto de Bruno Leal"
-                width={256}
-                height={256}
-                sizes="(min-width: 768px) 256px, 224px"
-                className="h-full w-full object-cover"
-                unoptimized
-              />
-            </div>
-
-            <div>
-              <div className="space-y-5 text-white/75 text-base md:text-lg leading-relaxed">
-                <p>
-                  Sou Bruno Leal, engenheiro de software formado, com foco em inteligência artificial. Gosto de transformar ideias em soluções digitais bem construídas, com visual marcante e uso simples.
-                </p>
-                <p>
-                  Trabalho com sites, lojas virtuais, automações e sistemas sob medida. No dia a dia aplico tecnologias como Next.js, React, TypeScript, Java, Python e bancos de dados, sempre buscando evoluir na parte técnica e na experiência de quem usa.
-                </p>
-                <p>
-                  Em 2026 mergulhei de vez em IA: criei a <strong className="text-white">Iris</strong>, uma IA que atende e vende pelo WhatsApp e pelo Mercado Livre, e desenvolvo o <strong className="text-white">Dokstar</strong>, meu jogo para Android, usando IA como parceira de desenvolvimento.
-                </p>
-                <p>
-                  Procuro uma oportunidade como desenvolvedor para entregar projetos que unam organização, desempenho e identidade, e para continuar crescendo junto com um time.
-                </p>
-              </div>
-
-              <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                {[
-                  { n: `${projetos.length}`, t: "projetos no portfólio" },
-                  { n: `${certificados.length}`, t: "cursos concluídos" },
-                  { n: "IA", t: "aplicada a produtos reais" },
-                  { n: "SP", t: "Sorocaba e região" },
-                ].map((d) => (
-                  <div key={d.t} className="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-center">
-                    <dt className={`${orbitron.className} text-2xl text-blue-400`}>{d.n}</dt>
-                    <dd className="mt-1 text-xs text-white/60">{d.t}</dd>
+          <div className="space-y-20 sm:space-y-28">
+            {destaques.map((p, i) => (
+              <Aparece key={p.nome}>
+                <article className="grid gap-8 md:grid-cols-12">
+                  <div className="md:col-span-3">
+                    <p className="font-serif text-7xl italic leading-none text-brasa sm:text-8xl">{String(i + 1).padStart(2, "0")}</p>
+                    <dl className="mt-6 space-y-3 font-mono text-xs text-tinta-2">
+                      <div className="flex justify-between gap-4 border-b border-tinta/15 pb-2">
+                        <dt className="text-cinza">Ano</dt>
+                        <dd>{ano(p)}</dd>
+                      </div>
+                      {p.status && (
+                        <div className="flex justify-between gap-4 border-b border-tinta/15 pb-2">
+                          <dt className="text-cinza">Status</dt>
+                          <dd>{p.status}</dd>
+                        </div>
+                      )}
+                      <div className="flex justify-between gap-4">
+                        <dt className="text-cinza">Stack</dt>
+                        <dd className="text-right leading-relaxed">
+                          {techs(p.tech).map((t, k) => (
+                            <span key={t} className="md:block">
+                              {k > 0 && <span className="text-cinza md:hidden"> · </span>}
+                              {t}
+                            </span>
+                          ))}
+                        </dd>
+                      </div>
+                    </dl>
                   </div>
-                ))}
-              </dl>
 
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a href="#contato" className={btnCheio}>Fale comigo</a>
-                <a href={CV} download="CV-Bruno-Leal.pdf" className={btnPrincipal.replace("md:px-10 md:py-4", "")}>
-                  Baixar CV
-                </a>
-                <a href="https://www.linkedin.com/in/brunolealx" target="_blank" rel="noopener noreferrer" className={btnPrincipal.replace("md:px-10 md:py-4", "")}>
-                  LinkedIn
-                </a>
-              </div>
+                  <div className="md:col-span-9 md:pl-6">
+                    <h3 className="text-[clamp(2rem,4.6vw,4rem)] font-bold leading-[1] tracking-[-0.03em]">{p.nome.split(" - ")[0]}</h3>
+                    {p.nome.includes(" - ") && (
+                      <p className="mt-2 font-serif text-2xl italic text-tinta-2 sm:text-3xl">{p.nome.split(" - ")[1]}</p>
+                    )}
+                    <p className="mt-6 max-w-2xl text-lg leading-relaxed text-tinta-2">{p.descricao}</p>
+                    {p.pontos && (
+                      <ul className="mt-8 grid gap-x-10 gap-y-4 border-t border-tinta/15 pt-6 sm:grid-cols-2">
+                        {p.pontos.map((ponto) => (
+                          <li key={ponto} className="flex gap-3 text-[15px] leading-relaxed">
+                            <span className="mt-[0.6em] h-[2px] w-4 shrink-0 bg-brasa" aria-hidden="true" />
+                            {ponto}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    <div className="mt-8 flex flex-wrap gap-3">
+                      {p.demo && (
+                        <a href={p.demo} {...externo(p.demo)} className={btnTinta}>
+                          {p.demoLabel ?? "Ver projeto"} <Seta />
+                        </a>
+                      )}
+                      {p.github && (
+                        <a href={p.github} {...externo(p.github)} className={btnContorno}>
+                          Código
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              </Aparece>
+            ))}
+          </div>
+
+          {/* outros projetos: índice em lista */}
+          <Aparece className="mt-28 sm:mt-36">
+            <div className="mb-4 flex items-baseline justify-between">
+              <h3 className="text-2xl font-bold tracking-tight sm:text-3xl">Outros projetos</h3>
+              <span className="font-mono text-xs text-cinza">{outros.length} itens</span>
             </div>
-          </div>
-        </Secao>
+            <ul className="border-t-[1.5px] border-tinta">
+              {outros.map((p) => {
+                const link = p.demo ?? p.github;
+                const conteudo = (
+                  <>
+                    <span className="font-mono text-xs text-cinza md:col-span-1">{ano(p)}</span>
+                    <span className="md:col-span-4">
+                      <span className="block text-xl font-semibold tracking-tight transition-colors group-hover:text-brasa sm:text-2xl">{p.nome}</span>
+                      {p.status && <span className="mt-1 inline-block font-mono text-[11px] uppercase text-brasa">{p.status}</span>}
+                    </span>
+                    <span className="text-[15px] leading-relaxed text-tinta-2 md:col-span-5">{p.descricao}</span>
+                    <span className="flex items-start justify-between gap-4 font-mono text-[11px] leading-relaxed text-tinta-2 md:col-span-2 md:flex-col md:items-end md:text-right">
+                      <span>{techs(p.tech).slice(0, 3).join(" · ")}</span>
+                      {link && (
+                        <span className="inline-flex items-center gap-1 text-sm text-tinta transition-transform group-hover:translate-x-1">
+                          {p.demoLabel ?? (p.demo ? "Abrir" : "Código")} <Seta />
+                        </span>
+                      )}
+                    </span>
+                  </>
+                );
+                const classe = "group grid gap-3 py-7 md:grid-cols-12 md:gap-6";
+                return (
+                  <li key={p.nome} className="border-b border-tinta/20">
+                    {link ? (
+                      <a href={link} {...externo(link)} className={`${classe} transition-colors hover:bg-papel-2/70 md:-mx-4 md:px-4`}>
+                        {conteudo}
+                      </a>
+                    ) : (
+                      <div className={classe}>{conteudo}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </Aparece>
+        </section>
 
-        {/* ===== Projetos ===== */}
-        <Secao id="projetos" titulo="Projetos" sub="Do atendimento com IA a jogos para Android. Os dois primeiros são os projetos em que mais estou investindo agora.">
-          <div className="grid gap-6 lg:grid-cols-2">
-            {destaques.map((projeto, i) => (
-              <motion.article
-                key={projeto.nome}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ delay: 0.1 * i }}
-                className="flex flex-col gap-4 rounded-2xl border border-blue-400/70 bg-blue-400/5 p-6 sm:p-8 shadow-[0_0_18px_rgba(59,130,246,0.25)] hover:shadow-[0_0_30px_rgba(59,130,246,0.4)] transition-shadow duration-300"
-              >
-                <div className="flex flex-wrap gap-2">
-                  <span className="rounded-full bg-blue-400 px-3 py-1 text-xs font-semibold uppercase tracking-[0.15em] text-black">Destaque</span>
-                  {projeto.status && (
-                    <span className="rounded-full border border-blue-400/40 px-3 py-1 text-xs text-blue-300">{projeto.status}</span>
-                  )}
+        {/* ===== Sobre ===== */}
+        <section id="sobre" className="scroll-mt-16 bg-papel-2/60 py-24 sm:py-32">
+          <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
+            <Cabecalho n="02" titulo="Sobre mim" />
+            <div className="grid gap-12 md:grid-cols-12">
+              <Aparece className="md:col-span-5">
+                <p className="font-serif text-[clamp(2rem,3.6vw,3.2rem)] leading-[1.08] tracking-[-0.01em]">
+                  “Gosto de transformar ideias em coisas que <span className="italic text-brasa">funcionam</span> e que dá vontade de usar.”
+                </p>
+              </Aparece>
+              <Aparece className="space-y-5 text-lg leading-relaxed text-tinta-2 md:col-span-6 md:col-start-7" atraso={0.1}>
+                <p>
+                  Sou Bruno Leal, engenheiro de software formado, com foco em inteligência artificial. Trabalho com sites, lojas virtuais, automações e
+                  sistemas sob medida, usando Next.js, React, TypeScript, Java, Python e bancos de dados.
+                </p>
+                <p>
+                  Em 2026 mergulhei de vez em IA: criei a <strong className="font-semibold text-tinta">Iris</strong>, uma IA que atende e vende pelo
+                  WhatsApp e pelo Mercado Livre, e desenvolvo o <strong className="font-semibold text-tinta">Dokstar</strong>, meu jogo para Android,
+                  usando IA como parceira de desenvolvimento.
+                </p>
+                <p>
+                  Procuro uma vaga como desenvolvedor para entregar projetos que unam organização, desempenho e identidade, e para continuar crescendo junto
+                  com um time.
+                </p>
+              </Aparece>
+            </div>
+
+            <Aparece className="mt-16 grid grid-cols-2 border-t-[1.5px] border-tinta md:grid-cols-4">
+              {[
+                { n: `${projetos.length}`, t: "projetos publicados" },
+                { n: `${certificados.length}`, t: "cursos concluídos" },
+                { n: "24h", t: "a Iris atende sem parar" },
+                { n: "SP", t: "Sorocaba e região, ou remoto" },
+              ].map((d, i) => (
+                <div key={d.t} className={`py-6 pr-4 ${i % 2 ? "pl-4 md:pl-6" : ""} ${i > 0 ? "md:border-l md:border-tinta/20 md:pl-6" : ""} ${i > 1 ? "border-t border-tinta/20 md:border-t-0" : ""}`}>
+                  <p className="text-5xl font-bold tracking-[-0.04em] sm:text-6xl">{d.n}</p>
+                  <p className="mt-2 font-mono text-xs text-tinta-2">{d.t}</p>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-semibold">{projeto.nome}</h3>
-                <p className="text-white/70 leading-relaxed">{projeto.descricao}</p>
-                {projeto.pontos && (
-                  <ul className="space-y-2 text-sm sm:text-base text-white/80">
-                    {projeto.pontos.map((ponto) => (
-                      <li key={ponto} className="flex gap-3">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400" aria-hidden="true" />
-                        <span>{ponto}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                <Tags tech={projeto.tech} />
-                <Links projeto={projeto} />
-              </motion.article>
-            ))}
+              ))}
+            </Aparece>
           </div>
+        </section>
 
-          <h3 className={`${orbitron.className} mt-16 mb-6 text-center text-lg sm:text-xl tracking-[0.2em] text-blue-300`}>
-            OUTROS PROJETOS
-          </h3>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-            {outros.map((projeto) => (
-              <article
-                key={projeto.nome}
-                className="flex flex-col gap-4 rounded-xl border border-white/10 bg-black/40 p-5 sm:p-6 hover:border-blue-400/60 hover:shadow-[0_0_20px_rgba(29,78,216,0.3)] md:hover:-translate-y-1 transition-all duration-300"
-              >
-                {projeto.status && (
-                  <span className="w-fit rounded-full border border-blue-400/40 px-3 py-1 text-xs text-blue-300">{projeto.status}</span>
-                )}
-                <h4 className="text-lg font-semibold">{projeto.nome}</h4>
-                <p className="text-sm text-white/70 leading-relaxed flex-1">{projeto.descricao}</p>
-                <Tags tech={projeto.tech} />
-                <Links projeto={projeto} />
-              </article>
-            ))}
-          </div>
-        </Secao>
+        {/* ===== Ferramentas ===== */}
+        <section id="ferramentas" className="mx-auto max-w-[1400px] scroll-mt-16 px-5 py-24 sm:px-8 sm:py-32">
+          <Cabecalho
+            n="03"
+            titulo={
+              <>
+                Ferramentas
+              </>
+            }
+            nota="O que uso no dia a dia e o que aprendi colocando IA em produtos de verdade."
+          />
 
-        {/* ===== Habilidades ===== */}
-        <Secao id="habilidades" titulo="Habilidades" sub="Tecnologias que uso nos meus projetos e o que aprendi colocando IA em produtos de verdade.">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <Aparece className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
             {stack.map((g) => (
-              <div key={g.grupo} className="rounded-xl border border-white/10 bg-black/40 p-5">
-                <h3 className="mb-4 text-xs uppercase tracking-[0.2em] text-blue-300">{g.grupo}</h3>
-                <ul className="flex flex-wrap gap-2">
+              <div key={g.grupo}>
+                <h3 className="border-b border-tinta/20 pb-3 font-mono text-xs uppercase tracking-wider text-brasa">{g.grupo}</h3>
+                <ul className="mt-4 space-y-1.5 text-[17px]">
                   {g.itens.map((item) => (
-                    <li key={item} className="rounded-md bg-white/10 px-2 py-1 text-sm text-white/85">
-                      {item}
-                    </li>
+                    <li key={item}>{item}</li>
                   ))}
                 </ul>
               </div>
             ))}
-          </div>
+          </Aparece>
 
-          <h3 className={`${orbitron.className} mt-16 mb-6 text-center text-lg sm:text-xl tracking-[0.2em] text-blue-300`}>
-            O QUE APRENDI SOBRE IA EM 2026
-          </h3>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-            {aprendizadosIA.map((topico, index) => (
-              <motion.div
-                key={topico.titulo}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ delay: 0.06 * index }}
-                className="border border-white/10 bg-black/40 rounded-xl p-5 sm:p-6 flex flex-col hover:border-blue-400/60 hover:shadow-[0_0_20px_rgba(29,78,216,0.3)] transition-all duration-300"
-              >
-                <span className="mb-4 w-fit rounded-full border border-blue-400/40 px-3 py-1 text-xs uppercase tracking-[0.2em] text-blue-300">
-                  #{index + 1}
-                </span>
-                <h4 className="text-lg font-semibold mb-3 text-white">{topico.titulo}</h4>
-                <p className="text-white/65 text-sm leading-relaxed mb-5 flex-1">{topico.descricao}</p>
-                <div className="flex flex-wrap gap-2">
-                  {topico.tags.map((tag) => (
-                    <span key={tag} className="text-xs bg-blue-400/10 text-blue-200 px-2 py-1 rounded-md">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
+          <div className="mt-24 sm:mt-32">
+            <Aparece>
+              <h3 className="mb-8 text-2xl font-bold tracking-tight sm:text-3xl">
+                O que aprendi sobre IA em <span className="font-serif font-normal italic text-brasa">2026</span>
+              </h3>
+            </Aparece>
+            <ol className="grid border-t-[1.5px] border-tinta md:grid-cols-2">
+              {aprendizadosIA.map((t, i) => (
+                <li key={t.titulo} className={`border-b border-tinta/20 py-8 ${i % 2 === 0 ? "md:border-r md:pr-10" : "md:pl-10"}`}>
+                  <Aparece atraso={0.05 * (i % 2)}>
+                    <div className="flex gap-5">
+                      <span className="font-mono text-xs text-cinza">{String(i + 1).padStart(2, "0")}</span>
+                      <div>
+                        <h4 className="text-xl font-semibold tracking-tight sm:text-2xl">{t.titulo}</h4>
+                        <p className="mt-3 leading-relaxed text-tinta-2">{t.descricao}</p>
+                        <p className="mt-4 font-mono text-[11px] text-cinza">{t.tags.join(" · ")}</p>
+                      </div>
+                    </div>
+                  </Aparece>
+                </li>
+              ))}
+            </ol>
           </div>
-        </Secao>
+        </section>
 
         {/* ===== Certificados ===== */}
-        <Secao id="certificados" titulo="Certificados" sub={`${certificados.length} cursos concluídos. Clique em um certificado para ver em tamanho grande.`}>
-          <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {certificados.map((c, index) => (
-              <button
-                key={c.arquivo}
-                onClick={() => setCertAberto(index)}
-                className="group flex flex-col overflow-hidden rounded-xl border border-white/10 bg-black/40 text-left transition-all duration-300 hover:border-blue-400/70 hover:shadow-[0_0_26px_rgba(59,130,246,0.35)] md:hover:-translate-y-1"
-              >
-                <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-white/10 bg-white">
-                  <Image
-                    src={c.preview}
-                    alt={`Certificado do curso ${c.nome}`}
-                    fill
-                    sizes="(min-width: 1024px) 280px, (min-width: 420px) 50vw, 100vw"
-                    className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                    unoptimized
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-4">
-                  <h3 className="mb-2 text-base font-semibold leading-snug text-white">{c.nome}</h3>
-                  <p className="line-clamp-2 text-sm leading-relaxed text-white/55">{c.descricao}</p>
-                  <span className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-blue-400">Ver certificado →</span>
-                </div>
-              </button>
+        <section id="certificados" className="mx-auto max-w-[1400px] scroll-mt-16 px-5 pb-24 sm:px-8 sm:pb-32">
+          <Cabecalho n="04" titulo="Certificados" nota={`${certificados.length} cursos concluídos. Clique em um para ver em tamanho grande.`} />
+          <div className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
+            {certificados.map((c, i) => (
+              <Aparece key={c.arquivo} atraso={0.05 * (i % 4)}>
+                <button onClick={() => setCertAberto(i)} className="group block w-full text-left">
+                  <span className="relative block aspect-[4/3] overflow-hidden rounded-[3px] border border-tinta/15 bg-white">
+                    <Image
+                      src={c.preview}
+                      alt={`Certificado do curso ${c.nome}`}
+                      fill
+                      sizes="(min-width: 1024px) 320px, 50vw"
+                      className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+                      unoptimized
+                    />
+                  </span>
+                  <span className="mt-3 flex gap-3">
+                    <span className="font-mono text-[11px] text-cinza">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="text-[15px] font-medium leading-snug group-hover:text-brasa sm:text-base">{c.nome}</span>
+                  </span>
+                </button>
+              </Aparece>
             ))}
           </div>
-        </Secao>
+        </section>
 
         {/* ===== Contato ===== */}
-        <Secao id="contato" titulo="Vamos conversar?" sub="Estou aberto a vagas de desenvolvimento e a projetos freelance. Respondo rápido pelo WhatsApp e pelo e-mail.">
-          <div className="mx-auto max-w-3xl">
-            <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
-              <a href="https://wa.me/5515992773128" target="_blank" rel="noopener noreferrer" className={btnCheio}>
-                Chamar no WhatsApp
-              </a>
-              <a href="mailto:lealbruno759@gmail.com" className={btnPrincipal.replace("md:px-10 md:py-4", "")}>
-                Enviar e-mail
-              </a>
-              <a href={CV} download="CV-Bruno-Leal.pdf" className={btnPrincipal.replace("md:px-10 md:py-4", "")}>
-                Baixar CV
-              </a>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
-              {contatos.map((c) => (
-                <a
-                  key={c.rotulo}
-                  href={c.href}
-                  {...externo(c.href)}
-                  className="group rounded-xl border border-white/10 bg-black/40 p-5 transition-all duration-300 hover:border-blue-400 hover:bg-blue-400/10 hover:shadow-[0_0_24px_rgba(59,130,246,0.35)]"
-                >
-                  <p className="text-xs uppercase tracking-[0.25em] text-blue-300">{c.rotulo}</p>
-                  <p className="mt-2 break-all text-base sm:text-lg text-white/85 group-hover:text-white">{c.valor}</p>
-                </a>
-              ))}
-            </div>
-          </div>
-        </Secao>
+        <section id="contato" className="scroll-mt-0 bg-tinta text-papel">
+          <div className="mx-auto max-w-[1400px] px-5 pb-10 pt-24 sm:px-8 sm:pt-32">
+            <Aparece>
+              <span className="font-mono text-xs text-papel/50">(05) Contato</span>
+              <h2 className="mt-6 text-[clamp(3rem,11vw,10rem)] font-extrabold leading-[0.88] tracking-[-0.045em]">
+                Vamos
+                <br />
+                <span className="font-serif font-normal italic tracking-[-0.02em] text-brasa">conversar?</span>
+              </h2>
+            </Aparece>
 
-        <footer className="relative z-10 border-t border-white/10 px-5 py-10 pb-24 md:pb-10 text-center text-sm text-white/45">
-          <p>© {new Date().getFullYear()} Bruno Leal · Sorocaba, SP</p>
-          <p className="mt-1">Feito com Next.js, React e Tailwind CSS · <a href="#inicio" className="text-blue-300/80 hover:text-blue-300">Voltar ao topo ↑</a></p>
-        </footer>
-      </div>
-
-      {/* ===== Visualizador de certificado ===== */}
-      <AnimatePresence>
-        {cert && certAberto !== null && (
-          <motion.div
-            key="visualizador"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[60] flex flex-col bg-black/95 backdrop-blur-md p-3 sm:p-6"
-            onClick={() => setCertAberto(null)}
-            role="dialog"
-            aria-modal="true"
-            aria-label={`Certificado: ${cert.nome}`}
-          >
-            <div className="mx-auto flex h-full w-full max-w-5xl flex-col gap-3 sm:gap-4" onClick={(e) => e.stopPropagation()}>
-              <div className="flex items-start gap-3">
-                <div className="min-w-0 flex-1">
-                  <p className="text-xs uppercase tracking-[0.25em] text-blue-300">
-                    Certificado {certAberto + 1} de {certificados.length}
-                  </p>
-                  <h3 className="mt-1 text-lg sm:text-2xl font-semibold text-white">{cert.nome}</h3>
+            <div className="mt-14 grid gap-12 md:grid-cols-12">
+              <Aparece className="md:col-span-5">
+                <p className="text-lg leading-relaxed text-papel/70">
+                  Estou aberto a vagas de desenvolvimento e a projetos freelance. Respondo rápido pelo WhatsApp e pelo e-mail.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <a
+                    href="https://wa.me/5515992773128"
+                    {...externo("https://wa.me")}
+                    className="inline-flex items-center gap-2 rounded-full bg-brasa px-6 py-3.5 font-semibold text-papel transition-colors hover:bg-papel hover:text-tinta"
+                  >
+                    Chamar no WhatsApp <Seta />
+                  </a>
+                  <a
+                    href={CV}
+                    download="CV-Bruno-Leal.pdf"
+                    className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-papel/60 px-6 py-3.5 font-semibold transition-colors hover:bg-papel hover:text-tinta"
+                  >
+                    Baixar CV
+                  </a>
                 </div>
-                <button
-                  onClick={() => setCertAberto(null)}
-                  aria-label="Fechar certificado"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-blue-400/60 text-blue-300 transition-all hover:bg-blue-400 hover:text-black"
-                >
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-                    <path d="M6 6l12 12M18 6L6 18" />
-                  </svg>
-                </button>
-              </div>
+              </Aparece>
 
-              <motion.div
-                key={cert.preview}
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.25 }}
-                drag="x"
-                dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={0.4}
-                onDragEnd={(_, info) => {
-                  if (info.offset.x < -60) setCertAberto((certAberto + 1) % certificados.length);
-                  if (info.offset.x > 60) setCertAberto((certAberto - 1 + certificados.length) % certificados.length);
-                }}
-                className="relative min-h-0 flex-1 overflow-hidden rounded-xl border border-blue-400/40 bg-white shadow-[0_0_40px_rgba(59,130,246,0.25)]"
-              >
-                <Image
-                  src={cert.preview}
-                  alt={`Certificado do curso ${cert.nome}`}
-                  fill
-                  sizes="(min-width: 1024px) 1000px, 100vw"
-                  className="pointer-events-none object-contain p-2"
-                  unoptimized
-                />
-              </motion.div>
-
-              <p className="hidden sm:block text-sm text-white/60">{cert.descricao}</p>
-
-              <div className="grid grid-cols-[auto_1fr_auto] gap-3">
-                <button
-                  onClick={() => setCertAberto((certAberto - 1 + certificados.length) % certificados.length)}
-                  aria-label="Certificado anterior"
-                  className={btnPequeno}
-                >
-                  ←
-                </button>
-                <a href={cert.arquivo} target="_blank" rel="noopener noreferrer" className={`${btnPequeno} text-center`}>
-                  Abrir PDF
-                </a>
-                <button
-                  onClick={() => setCertAberto((certAberto + 1) % certificados.length)}
-                  aria-label="Próximo certificado"
-                  className={btnPequeno}
-                >
-                  →
-                </button>
-              </div>
+              <Aparece className="md:col-span-6 md:col-start-7" atraso={0.1}>
+                <ul className="border-t border-papel/25">
+                  {contatos.map((c) => (
+                    <li key={c.rotulo} className="border-b border-papel/25">
+                      <a href={c.href} {...externo(c.href)} className="group flex items-baseline justify-between gap-4 py-4">
+                        <span className="font-mono text-xs text-papel/50">{c.rotulo}</span>
+                        <span className="flex items-center gap-2 break-all text-right text-lg transition-colors group-hover:text-brasa sm:text-xl">
+                          {c.valor}
+                          <Seta className="shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </Aparece>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </main>
+
+            <footer className="mt-24 flex flex-col gap-3 border-t border-papel/20 pt-6 font-mono text-xs text-papel/50 sm:flex-row sm:justify-between">
+              <p>© {new Date().getFullYear()} Bruno Leal · Sorocaba, SP</p>
+              <p>Desenhado e programado por mim, com Next.js.</p>
+              <a href="#inicio" className="link-risco w-fit text-papel/80">
+                Voltar ao topo ↑
+              </a>
+            </footer>
+          </div>
+        </section>
+
+        {/* ===== Visualizador de certificado ===== */}
+        <AnimatePresence>
+          {cert && certAberto !== null && (
+            <motion.div
+              key="visualizador"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-[60] flex flex-col bg-tinta/95 p-3 text-papel backdrop-blur-sm sm:p-6"
+              onClick={() => setCertAberto(null)}
+              role="dialog"
+              aria-modal="true"
+              aria-label={`Certificado: ${cert.nome}`}
+            >
+              <div className="mx-auto flex h-full w-full max-w-5xl flex-col gap-3 sm:gap-4" onClick={(e) => e.stopPropagation()}>
+                <div className="flex items-start gap-3">
+                  <div className="min-w-0 flex-1">
+                    <p className="font-mono text-xs text-papel/50">
+                      {String(certAberto + 1).padStart(2, "0")} / {String(certificados.length).padStart(2, "0")}
+                    </p>
+                    <h3 className="mt-1 text-lg font-semibold sm:text-2xl">{cert.nome}</h3>
+                  </div>
+                  <button
+                    onClick={() => setCertAberto(null)}
+                    aria-label="Fechar certificado"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-papel/40 transition-colors hover:bg-papel hover:text-tinta"
+                  >
+                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+                      <path d="M6 6l12 12M18 6L6 18" />
+                    </svg>
+                  </button>
+                </div>
+
+                <motion.div
+                  key={cert.preview}
+                  initial={{ opacity: 0, scale: 0.98 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.25 }}
+                  drag="x"
+                  dragConstraints={{ left: 0, right: 0 }}
+                  dragElastic={0.4}
+                  onDragEnd={(_, info) => {
+                    if (info.offset.x < -60) setCertAberto((certAberto + 1) % certificados.length);
+                    if (info.offset.x > 60) setCertAberto((certAberto - 1 + certificados.length) % certificados.length);
+                  }}
+                  className="relative min-h-0 flex-1 overflow-hidden rounded-[4px] bg-white"
+                >
+                  <Image
+                    src={cert.preview}
+                    alt={`Certificado do curso ${cert.nome}`}
+                    fill
+                    sizes="(min-width: 1024px) 1000px, 100vw"
+                    className="pointer-events-none object-contain p-2"
+                    unoptimized
+                  />
+                </motion.div>
+
+                <p className="hidden text-sm text-papel/60 sm:block">{cert.descricao}</p>
+
+                <div className="grid grid-cols-[auto_1fr_auto] gap-3 font-mono text-sm">
+                  <button
+                    onClick={() => setCertAberto((certAberto - 1 + certificados.length) % certificados.length)}
+                    aria-label="Certificado anterior"
+                    className="rounded-full border border-papel/40 px-5 py-2 transition-colors hover:bg-papel hover:text-tinta"
+                  >
+                    ←
+                  </button>
+                  <a
+                    href={cert.arquivo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-full bg-papel px-5 py-2 text-center text-tinta transition-colors hover:bg-brasa hover:text-papel"
+                  >
+                    Abrir PDF
+                  </a>
+                  <button
+                    onClick={() => setCertAberto((certAberto + 1) % certificados.length)}
+                    aria-label="Próximo certificado"
+                    className="rounded-full border border-papel/40 px-5 py-2 transition-colors hover:bg-papel hover:text-tinta"
+                  >
+                    →
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </main>
+    </MotionConfig>
   );
 }
