@@ -285,7 +285,7 @@ export default function NomeAnimado({ className, ativo }: { className: string; a
               <p className="relative text-[10px] sm:text-xs font-semibold normal-case leading-tight text-black" style={{ letterSpacing: 0 }}>
                 “{aparicao.frase.texto}”
               </p>
-              <p className="relative mt-0.5 text-[8px] sm:text-[10px] font-bold uppercase text-brasa" style={{ letterSpacing: "0.08em" }}>
+              <p className="relative mt-0.5 text-[8px] sm:text-[10px] font-bold uppercase text-alerta" style={{ letterSpacing: "0.08em" }}>
                 {aparicao.frase.autor}
               </p>
             </motion.div>
@@ -299,7 +299,7 @@ export default function NomeAnimado({ className, ativo }: { className: string; a
             animate={{ y: ["0%", "-14%", "0%"], rotate: [-4, 4, -4] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
           >
-            <div className="h-full w-full drop-shadow-[3px_4px_0_rgba(20,20,18,0.18)]" style={{ transform: "scaleX(var(--vira, 1))" }}>
+            <div className="h-full w-full drop-shadow-[3px_3px_0_#d7ff3c]" style={{ transform: "scaleX(var(--vira, 1))" }}>
               {aparicao && <Fantasma />}
             </div>
           </motion.div>

@@ -111,7 +111,7 @@ export const projetos: Projeto[] = [
     },
     {
         nome: "Portfólio Pessoal",
-        descricao: "Este portfólio: apresenta meus projetos, certificados e contatos, com design editorial, tipografia grande e um fantasminha 2D que passeia pelo meu nome.",
+        descricao: "Este portfólio: apresenta meus projetos, certificados e contatos, com visual cyberpunk, tipografia grande e um fantasminha 2D que passeia pelo meu nome.",
         tech: "Next.js • React • Tailwind • Framer Motion",
         github: "https://github.com/brunolealx/portfolio-bruno-leal",
         demo: "https://lealcreativex.com",

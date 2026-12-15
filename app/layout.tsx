@@ -1,9 +1,8 @@
 import "./globals.css"
 import type { Metadata } from "next"
-import { Bricolage_Grotesque, Instrument_Serif, JetBrains_Mono } from "next/font/google"
+import { Chakra_Petch, JetBrains_Mono } from "next/font/google"
 
-const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--fonte-display", display: "swap" })
-const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--fonte-serif", display: "swap" })
+const display = Chakra_Petch({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--fonte-display", display: "swap" })
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--fonte-mono", display: "swap" })
 
 const SITE = "https://lealcreativex.com"
@@ -63,7 +62,7 @@ const pessoa = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${display.variable} ${serif.variable} ${mono.variable}`}>
+    <html lang="pt-BR" className={`${display.variable} ${mono.variable}`}>
       <body className="font-display antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pessoa) }} />
         {children}
