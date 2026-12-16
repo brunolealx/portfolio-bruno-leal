@@ -142,6 +142,8 @@ export default function Home() {
   const [heroNaTela, setHeroNaTela] = useState(false);
   const heroRef = useRef<HTMLElement | null>(null);
   const [certAberto, setCertAberto] = useState<number | null>(null);
+  // o hero só se monta depois que a intro do computador termina
+  const [pronto, setPronto] = useState(false);
 
   // o fantasminha só aparece enquanto o nome está na tela
   useEffect(() => {
@@ -216,7 +218,7 @@ export default function Home() {
         </nav>
 
         {/* ===== Início ===== */}
-        <Entrada />
+        <Entrada onFim={() => setPronto(true)} />
 
         <section id="inicio" ref={heroRef} className="grade relative">
           {/* esfumaça a grade nas bordas */}
@@ -224,7 +226,7 @@ export default function Home() {
           <div className="relative mx-auto flex min-h-[100svh] max-w-[1400px] flex-col justify-end px-5 pb-10 pt-28 sm:px-8 sm:pb-14">
             <motion.div
               initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
+              animate={pronto ? { opacity: 1, y: 0 } : undefined}
               transition={{ duration: 0.6, delay: 0.1 }}
               className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs uppercase tracking-wider text-texto-2 sm:text-sm"
             >
@@ -238,7 +240,7 @@ export default function Home() {
 
             <div className="falha">
               <NomeAnimado
-                ativo={heroNaTela && certAberto === null}
+                ativo={pronto && heroNaTela && certAberto === null}
                 className="relative -ml-[0.04em] text-[22vw] font-bold uppercase leading-[0.85] tracking-[-0.03em] md:whitespace-nowrap md:text-[clamp(3.2rem,15vw,16rem)]"
               />
             </div>
@@ -246,7 +248,7 @@ export default function Home() {
             <div className="mt-10 grid gap-10 sm:mt-14 md:grid-cols-12 md:items-end">
               <motion.p
                 initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
+                animate={pronto ? { opacity: 1, y: 0 } : undefined}
                 transition={{ duration: 0.8, delay: 0.35 }}
                 className="text-[clamp(1.4rem,2.6vw,2.3rem)] font-medium leading-[1.15] md:col-span-8"
               >
@@ -256,7 +258,7 @@ export default function Home() {
 
               <motion.figure
                 initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
+                animate={pronto ? { opacity: 1, y: 0 } : undefined}
                 transition={{ duration: 0.8, delay: 0.5 }}
                 className="flex items-end gap-5 md:col-span-4 md:justify-self-end"
               >
@@ -279,7 +281,7 @@ export default function Home() {
 
             <motion.div
               initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
+              animate={pronto ? { opacity: 1 } : undefined}
               transition={{ duration: 0.8, delay: 0.65 }}
               className="mt-10 flex flex-wrap items-center gap-3 border-t border-texto/15 pt-6"
             >

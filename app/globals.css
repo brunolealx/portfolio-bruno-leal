@@ -140,3 +140,63 @@ html {
     animation: none;
   }
 }
+
+/* ===== intro: o computador ligando ===== */
+
+/* tubo de imagem acendendo: um traço no meio que abre até a tela toda */
+@keyframes intro-crt {
+  0% {
+    transform: scale(0.02, 0.004);
+    opacity: 1;
+  }
+  40% {
+    transform: scale(1, 0.006);
+    opacity: 1;
+  }
+  75% {
+    transform: scale(1, 1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1, 1);
+    opacity: 0;
+  }
+}
+.intro-crt {
+  animation: intro-crt 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  box-shadow: 0 0 40px 8px rgba(233, 236, 239, 0.6);
+}
+
+/* o nome entra com falha de sinal e assenta */
+@keyframes intro-nome {
+  0% {
+    opacity: 0;
+    transform: translateX(-6px) skewX(-12deg);
+    text-shadow: 6px 0 var(--color-alerta), -6px 0 #20e3ff;
+  }
+  20% {
+    opacity: 1;
+  }
+  35% {
+    transform: translateX(5px);
+    text-shadow: -4px 0 var(--color-alerta), 4px 0 #20e3ff;
+  }
+  55% {
+    transform: none;
+    text-shadow: 2px 0 var(--color-alerta), -2px 0 #20e3ff;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    text-shadow: none;
+  }
+}
+.intro-nome {
+  animation: intro-nome 0.5s steps(6, end) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+}
